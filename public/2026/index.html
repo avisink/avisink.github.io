@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayo's 2026, developed</title>
+<meta name="claude:search" content="An interactive year in review made like a film scrapbook: a roll of film developing in a darkroom, with prints taped down under washi tape, label-maker captions and handwritten notes. Visitors scroll through three color-shifting rolls, tap prints to flip them, watch a contact sheet get circled in grease pencil, and develop a roll of their own to save as an image. Similar to Spotify Wrapped, a scrapbook or a photo contact sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Spectral:ital,wght@0,400;0,600;1,400&family=Special+Elite&family=Nanum+Pen+Script&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* Plan: a film scrapbook. Each roll is its own chemistry bath: spring under red safelight, summer on a cyan light table, fall in amber fixer. Gloock for display, Spectral for reading, Special Elite on label-maker tape, Nanum Pen for handwriting, Share Tech Mono only for the camera date imprint. Boldness lives in the color shifts and the developing prints; everything else stays quiet. */
+:root{--bg:#3a0d12;--bg2:#5c1420;--hi:#ff6f91;--hi2:#ffb48a;--paper:#fffdf8;--ink:#1d1416;--stamp:#ff8a1f;--grease:#e2261b;--mute:rgba(255,253,248,.78);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--paper);font:400 18px/1.6 Spectral,Georgia,serif;overflow-x:clip;transition:background-color 1.2s ease}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.02;margin:0}
+a{color:inherit}
+button,input,textarea,select{font:inherit}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.stamp{font-family:"Share Tech Mono",monospace;color:var(--stamp);text-shadow:0 0 6px rgba(255,138,31,.8),0 0 1px #ffc58f}
+.hand{font-family:"Nanum Pen Script",cursive}
+.dymo{font-family:"Special Elite",monospace;display:inline-block;background:var(--ink);color:#fff;padding:.18em .55em .12em;border-radius:3px;box-shadow:inset 0 -2px 0 rgba(255,255,255,.12),0 2px 0 rgba(0,0,0,.4);letter-spacing:.06em}
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.13;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,4%)}100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{min-height:100svh;display:grid;align-content:center;position:relative;overflow:hidden;isolation:isolate}
+.leak{position:absolute;border-radius:50%;filter:blur(70px);mix-blend-mode:screen;opacity:.75;z-index:-1}
+.leak.a{width:60vmax;height:40vmax;background:#ff3d2e;top:-18vmax;right:-14vmax;animation:drift 14s ease-in-out infinite alternate}
+.leak.b{width:40vmax;height:40vmax;background:#ff9f45;bottom:-22vmax;left:-10vmax;animation:drift 18s ease-in-out infinite alternate-reverse}
+.leak.c{width:28vmax;height:22vmax;background:#ff6fb5;top:30%;left:38%;opacity:.35;animation:drift 11s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-8vmax,6vmax) scale(1.15)}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding-block:72px;position:relative}
+.hero h1{font-size:clamp(58px,10.5vw,150px);letter-spacing:-.01em;animation:develop 2.6s cubic-bezier(.2,.6,.2,1) both}
+.hero h1 .scrawl{display:block;font-family:"Nanum Pen Script",cursive;font-size:.78em;color:var(--hi2);transform:rotate(-4deg);margin:-.05em 0 0 .6em;animation:develop 2.6s .9s cubic-bezier(.2,.6,.2,1) both}
+@keyframes develop{from{opacity:0;filter:blur(18px) brightness(2.2) sepia(1)}to{opacity:1;filter:none}}
+.hero p{max-width:32ch;color:var(--mute);font-size:20px;margin:26px 0 30px;animation:develop 2s 1.6s both}
+.btns{display:flex;flex-wrap:wrap;gap:12px;animation:develop 2s 1.9s both}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;border:2px solid var(--paper);background:var(--paper);color:var(--ink);font:700 16px/1 "Special Elite",monospace;letter-spacing:.03em;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:rotate(-2deg) scale(1.04)}
+.btn.ghost{background:transparent;color:var(--paper)}
+.stack{position:relative;height:min(520px,70vw)}
+.stack .snap{position:absolute;width:58%;background:var(--paper);padding:10px 10px 38px;box-shadow:0 24px 50px rgba(0,0,0,.45);animation:drop 1.1s cubic-bezier(.2,.9,.3,1.2) both}
+.stack .snap div{aspect-ratio:4/5;position:relative}
+.stack .snap .stamp{position:absolute;right:8px;bottom:4px;font-size:15px}
+.stack .snap .hand{position:absolute;left:12px;bottom:6px;color:var(--ink);font-size:22px}
+.stack .snap:nth-child(1){left:2%;top:10%;rotate:-9deg;animation-delay:.6s}
+.stack .snap:nth-child(2){left:38%;top:0;rotate:7deg;animation-delay:1s}
+.stack .snap:nth-child(3){left:20%;top:30%;rotate:-2deg;animation-delay:1.4s}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(12deg) scale(1.1)}}
+.tape{position:absolute;width:90px;height:26px;top:-12px;left:50%;translate:-50% 0;rotate:-4deg;opacity:.85;background:repeating-linear-gradient(45deg,var(--t1,#ffd23f) 0 8px,var(--t2,#ffe680) 8px 16px);box-shadow:0 1px 2px rgba(0,0,0,.2);mask:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent 0)}
+.safe{position:absolute;top:20px;right:20px;display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute)}
+.safe i{width:12px;height:12px;border-radius:50%;background:#ff3d2e;box-shadow:0 0 16px 5px rgba(255,61,46,.7);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.5}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stack{height:92vw}}
+</style>
+<header class="hero" id="top">
+  <span class="leak a"></span><span class="leak b"></span><span class="leak c"></span>
+  <div class="safe"><i></i><span class="dymo">safelight on</span></div>
+  <div class="wrap">
+    <div>
+      <h1>Ayo's 2026,<span class="scrawl">developed.</span></h1>
+      <p>Eighteen frames from a year of building, teaching and showing up. Scroll to develop the roll, then tap any print to read what I wrote on the back.</p>
+      <div class="btns">
+        <a class="btn" href="#spring">Develop the roll</a>
+        <a class="btn ghost" href="#yours">Make your own</a>
+      </div>
+    </div>
+    <div class="stack" id="heroStack" aria-hidden="true"></div>
+  </div>
+</header>
+
+<style>
+.ribbon{background:#1a0d0a;padding:16px 0;overflow:hidden;position:relative;
+ background-image:radial-gradient(circle,var(--bg) 4px,transparent 4.5px),radial-gradient(circle,var(--bg) 4px,transparent 4.5px);background-size:24px 12px;background-position:0 2px,0 calc(100% - 2px);background-repeat:repeat-x;transition:background-color 1.2s}
+.ribbon .track{display:flex;gap:40px;width:max-content;animation:roll 40s linear infinite;font:16px "Share Tech Mono",monospace;color:#e0a46b;white-space:nowrap}
+.ribbon.rev .track{animation-direction:reverse}
+@keyframes roll{to{transform:translateX(-50%)}}
+</style>
+
+<style>
+.roll{padding:96px 0 60px;position:relative}
+.roll .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:20px;align-items:end;margin-bottom:56px}
+.roll h2{font-size:clamp(48px,8vw,108px);color:var(--paper)}
+.roll h2 em{font-style:normal;color:var(--hi)}
+.roll .head p{margin:0;color:var(--mute);max-width:40ch}
+.roll .scribble{font-family:"Nanum Pen Script",cursive;color:var(--hi2);font-size:30px;line-height:1;display:block;transform:rotate(-3deg);margin:10px 0 0 4px}
+.prints{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:56px 34px}
+.print{perspective:1400px;background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;width:100%;position:relative}
+.print .card{position:relative;transition:transform .8s cubic-bezier(.2,.7,.2,1),translate .3s;transform-style:preserve-3d;display:grid}
+.print:hover .card{translate:0 -6px}
+.print .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);color:var(--ink);padding:14px 14px 18px;box-shadow:0 22px 44px rgba(0,0,0,.42)}
+.print .back{transform:rotateY(180deg);background:#f6f0e2;display:flex;flex-direction:column;justify-content:space-between;padding:26px;background-image:repeating-linear-gradient(transparent 0 33px,rgba(70,100,180,.18) 33px 34px)}
+.print[aria-pressed=true] .card{transform:rotateY(180deg)}
+.print:nth-child(4n+1) .card{rotate:-2.4deg}.print:nth-child(4n+2) .card{rotate:1.6deg}.print:nth-child(4n+3) .card{rotate:-.8deg}.print:nth-child(4n) .card{rotate:2.6deg}
+.print:nth-child(3n+2){margin-top:28px}
+.print .tape{z-index:3}
+.photo{aspect-ratio:4/3;position:relative;overflow:hidden;background:#fff}
+.photo img,.photo .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:sepia(1) brightness(1.8) contrast(.6);transition:opacity 3s ease .2s,filter 4s ease .2s}
+.print.shown .photo img,.print.shown .photo .ph{opacity:1;filter:none}
+.photo .ph{background:var(--grainbg),var(--g);display:grid;place-items:center;text-align:center;color:rgba(255,255,255,.92);font-size:34px;line-height:1}
+.photo .ph small{display:block;font-size:21px;opacity:.75;margin-top:4px}
+.photo .stamp{position:absolute;right:10px;bottom:6px;font-size:18px;opacity:0;transition:opacity .6s 2.6s}
+.print.shown .photo .stamp{opacity:1}
+.print h3{margin:16px 0 8px}
+.print h3 .dymo{font-size:15px;line-height:1.5;font-weight:400}
+.print .line{margin:0 2px;font-size:16.5px;line-height:1.5;color:#3b2f2b}
+.back .note{font-size:34px;line-height:1.02;color:#233a9c;margin:0}
+.back .meta{font:14px "Special Elite",monospace;color:#6b5d57;display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.flip{font:14px "Nanum Pen Script",cursive;font-size:21px;color:#a0705f;margin:8px 2px 0;display:block}
+@media(max-width:760px){.roll .head{grid-template-columns:minmax(0,1fr)}.print:nth-child(3n+2){margin-top:0}}
+@media (prefers-reduced-motion:reduce){.print .card{transform:none!important}.print .back{transform:none;opacity:0}.print[aria-pressed=true] .back{opacity:1;z-index:2}.photo img,.photo .ph,.photo .stamp{opacity:1;filter:none}}
+</style>
+<main id="rolls"></main>
+
+<style>
+.graph{padding:96px 0;background:#0b2e35;position:relative;overflow:hidden}
+.graph .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:end}
+.graph h2{font-size:clamp(42px,6vw,76px)}
+.graph p{color:rgba(230,250,250,.8);max-width:40ch}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px;align-items:end;height:300px;position:relative;padding-top:24px}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px}
+.bar i{display:block;width:100%;border-radius:4px 4px 0 0;min-height:2px;background:linear-gradient(#ffd23f,#ff6f91);transform-origin:bottom;transform:scaleY(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.graph.on .bar i{transform:none}
+.bar.gap i{background:repeating-linear-gradient(45deg,rgba(127,227,224,.4) 0 4px,transparent 4px 9px);height:100%!important;border-radius:0}
+.bar span{font:13px "Special Elite",monospace;color:#bfeeee}
+.bar b{font:14px "Share Tech Mono",monospace;color:#fff}
+.gapnote{position:absolute;left:calc(100%/12*5);width:calc(100%/12*3);top:30%;text-align:center;font-size:30px;line-height:1;color:#7fe3e0;rotate:-6deg}
+.gstats{display:flex;flex-wrap:wrap;gap:30px;margin-top:28px}
+.gstats div{font-size:15px;color:rgba(230,250,250,.75);max-width:16ch;line-height:1.35}
+.gstats strong{display:block;font:400 46px/1.05 Gloock,serif;color:#ffd23f}
+@media(max-width:820px){.graph .wrap{grid-template-columns:minmax(0,1fr)}.gapnote{font-size:22px}}
+</style>
+<section class="graph" id="graph" aria-labelledby="gh">
+  <div class="wrap">
+    <div>
+      <h2 id="gh">My commit graph has a hole in it.</h2>
+      <p>From June to August my code went into Salesforce's repos, which never show up here. The quietest months on GitHub were the loudest ones at work.</p>
+      <div class="gstats">
+        <div><strong>458</strong>contributions on GitHub</div>
+        <div><strong>122</strong>days I pushed something</div>
+        <div><strong>30</strong>on Feb 15, when my Python class site went up</div>
+      </div>
+    </div>
+    <div class="bars" id="bars" role="img" aria-label="GitHub contributions per month in 2026: Jan 30, Feb 83, Mar 68, Apr 18, May 27, Jun 0, Jul 3, Aug 4 while interning at Salesforce, Sep 23, Oct 70, Nov 95, Dec 37."></div>
+  </div>
+</section>
+
+<style>
+.sheet{background:#f4ecdc;color:var(--ink);padding:96px 0;position:relative}
+.sheet h2{font-size:clamp(42px,6vw,76px)}
+.sheet .sub{font-family:"Nanum Pen Script",cursive;font-size:30px;color:var(--grease);margin:6px 0 36px;rotate:-1.5deg;display:inline-block}
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;background:#17100d;padding:16px;rotate:.4deg;box-shadow:0 30px 60px rgba(60,30,10,.25)}
+.cell{background:#241815;color:var(--paper);aspect-ratio:5/4;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.cell .n{font:400 clamp(40px,5vw,62px)/1 Gloock,serif}
+.cell p{margin:6px 0 0;font-size:15px;color:#e6d6cf;line-height:1.35}
+.cell .no{position:absolute;top:10px;left:12px;font:12px "Share Tech Mono",monospace;color:#c98d58}
+.cell .n{position:relative;align-self:flex-start}.cell svg{position:absolute;left:-22px;top:-16px;width:calc(100% + 44px);height:calc(100% + 30px);pointer-events:none;overflow:visible}
+.cell svg path{fill:none;stroke:var(--grease);stroke-width:5;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.6s ease}
+.sheet.marked .cell svg path{stroke-dashoffset:0}
+.cell:nth-child(2) svg path{transition-delay:.5s}.cell:nth-child(3) svg path{transition-delay:1s}
+.cell .pick{position:absolute;top:4px;right:12px;font-size:30px;color:var(--grease);opacity:0;transition:opacity .4s 1.6s;rotate:8deg}
+.sheet.marked .cell .pick{opacity:1}
+@media(max-width:900px){.cells{grid-template-columns:repeat(2,minmax(0,1fr))}.cell .n{font-size:40px}}
+</style>
+<section class="sheet" id="sheet" aria-labelledby="sh">
+  <div class="wrap">
+    <h2 id="sh">The contact sheet.</h2>
+    <span class="sub">the numbers I'd circle in grease pencil</span>
+    <div class="cells" id="cells"></div>
+  </div>
+</section>
+
+<style>
+.yours{padding:104px 0;background:linear-gradient(160deg,#2b1250,#5a1a4a 55%,#8a2a3a);position:relative;overflow:hidden;isolation:isolate}
+.yours .leak{z-index:-1}
+.yours .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:52px;align-items:start}
+.yours h2{font-size:clamp(46px,7vw,92px)}
+.yours h2 .hand{display:block;color:#ffd23f;font-size:.6em;rotate:-3deg;margin-top:4px}
+.yours .intro{color:rgba(255,240,250,.85);max-width:42ch}
+.moment{border-top:1px dashed rgba(255,255,255,.3);padding:16px 0;display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px}
+.moment .full{grid-column:1/-1}
+.yours label,.wall label{font:14px "Special Elite",monospace;display:block;margin-bottom:5px}
+.yours label{color:rgba(255,240,250,.8)}
+input,textarea,select{width:100%;font-size:16px;padding:12px 14px;border-radius:10px;border:1.5px solid rgba(255,255,255,.35);background:rgba(20,5,25,.45);color:var(--paper);min-height:48px;font-family:Spectral,serif}
+textarea{resize:vertical;min-height:64px}
+input::placeholder,textarea::placeholder{color:rgba(255,220,235,.5)}
+.formrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.preview{position:sticky;top:20px;rotate:2deg}
+.preview .frame{background:var(--paper);padding:12px 12px 44px;box-shadow:0 30px 60px rgba(0,0,0,.45);position:relative}
+.preview img{width:100%;display:block;aspect-ratio:4/5;background:#120504}
+.preview .frame .hand{position:absolute;left:16px;bottom:8px;color:var(--ink);font-size:24px}
+.preview p{color:rgba(255,240,250,.8);font-size:15px}
+@media(max-width:860px){.yours .wrap{grid-template-columns:minmax(0,1fr)}.preview{position:static}}
+</style>
+<section class="yours" id="yours" aria-labelledby="yh">
+  <span class="leak a" style="background:#ff6fb5;opacity:.4"></span><span class="leak b" style="background:#5b7cff;opacity:.35"></span>
+  <div class="wrap">
+    <form id="mine" autocomplete="off">
+      <h2 id="yh">Now develop yours.<span class="hand">your turn in the darkroom</span></h2>
+      <p class="intro">Add up to five moments from your 2026. Your roll develops on the right as you type, and you can save it as an image to post. Nothing you type leaves your device.</p>
+      <label for="yname">Your first name</label>
+      <input id="yname" maxlength="24" placeholder="Ayo">
+      <div id="moments"></div>
+      <div class="formrow">
+        <button type="button" class="btn ghost" id="addM">Add a moment</button>
+        <button type="button" class="btn ghost" id="clearM">Start over</button>
+      </div>
+    </form>
+    <div class="preview">
+      <div class="frame"><span class="tape" style="--t1:#7fe3e0;--t2:#b9f3f1"></span><img id="outImg" alt="Your developed roll"><span class="hand">yours, developed</span></div>
+      <div class="formrow">
+        <a class="btn" id="saveImg" download="my-2026-developed.png" href="#">Save image</a>
+        <button type="button" class="btn ghost" id="copyText">Copy as text</button>
+      </div>
+      <p>On a phone, you can also press and hold the image to save it.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.wall{background:#fbf3e4;color:var(--ink);padding:96px 0;background-image:radial-gradient(rgba(120,80,40,.12) 1px,transparent 1.5px);background-size:22px 22px}
+.wall h2{font-size:clamp(42px,6vw,76px)}
+.wall .sub{color:#5b4f4a;max-width:52ch}
+.wall form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;margin:28px 0 40px}
+.wall form .full{grid-column:1/-1}
+.wall label{color:#5b4f4a}
+.wall input,.wall textarea,.wall select{background:#fff;color:var(--ink);border-color:#c9bdb6}
+.wall input::placeholder,.wall textarea::placeholder{color:#9b8d87}
+.wall .btn{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.pins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:30px}
+.pin{background:#fff;padding:12px 12px 16px;box-shadow:0 12px 26px rgba(40,20,10,.18);position:relative}
+.pin:nth-child(odd){rotate:-2deg}.pin:nth-child(even){rotate:1.8deg}
+.pin .sq{background:#3a0d12;aspect-ratio:1;display:grid;place-items:center;padding:16px;color:var(--paper);font-size:29px;line-height:1.05;text-align:center;position:relative}
+.pin .sq .stamp{position:absolute;right:8px;bottom:4px;font-size:15px}
+.pin p{margin:10px 2px 0;font:14px "Special Elite",monospace;color:#5b4f4a}
+.status{font-size:17px;color:#5b4f4a;min-height:26px}
+@media(max-width:720px){.wall form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wall" id="wall" aria-labelledby="wh">
+  <div class="wrap">
+    <h2 id="wh">Leave a frame on my roll.</h2>
+    <p class="sub">Were you part of my 2026? Add a memory we share, or just say hi. It shows up here for the next person who scrolls through.</p>
+    <form id="wallForm">
+      <div><label for="wName">Your name</label><input id="wName" maxlength="30" required placeholder="Joy"></div>
+      <div><label for="wMonth">Month</label><select id="wMonth"></select></div>
+      <button class="btn" type="submit" id="wSend">Pin it</button>
+      <div class="full"><label for="wNote">Your memory (140 characters)</label><textarea id="wNote" maxlength="140" required placeholder="Running between AICon and Battle of the Brains all week"></textarea></div>
+    </form>
+    <p class="status" id="wStatus" role="status"></p>
+    <div class="pins" id="pins"></div>
+  </div>
+</section>
+
+<style>
+.end{padding:120px 0 70px;position:relative;overflow:hidden;isolation:isolate;background:#3a0d12}
+.end h2{font-size:clamp(54px,9vw,128px);max-width:11ch}
+.end h2 .hand{display:block;color:var(--hi2);font-size:.5em;rotate:-3deg}
+.end p{color:var(--mute);max-width:44ch;font-size:20px}
+.end .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.end footer{margin-top:90px;font:14px "Special Elite",monospace;color:rgba(255,220,210,.6)}
+</style>
+<section class="end" aria-labelledby="eh">
+  <span class="leak a" style="opacity:.45"></span>
+  <div class="wrap">
+    <h2 id="eh">Roll 2027 is loaded.<span class="hand">see you in May, Salesforce</span></h2>
+    <p>Thanks for looking through this one. Next up: graduating and starting full time.</p>
+    <div class="links">
+      <a class="btn" href="https://github.com/avisink">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/avisinkaye/">LinkedIn</a>
+      <a class="btn ghost" href="#top">Back to frame one</a>
+    </div>
+    <footer>Made by Ayomide Isinkaye with Claude for the Handshake 2026 Year in Review challenge. GitHub numbers come from my 2026 contribution graph.</footer>
+  </div>
+</section>
+
+<script>
+{
+/* ---------- Config: fill these to turn on the public memory wall (Supabase) ---------- */
+const WALL = { url: "", key: "" };
+
+/* ---------- Content ---------- */
+const ROLLS = [
+ {id:"spring",name:"Roll one: <em>spring</em>",scribble:"most of this happened in one week of March",sub:"January to April. The busiest stretch of the year.",bg:"#3a0d12",hi:"#ff6f91",hi2:"#ffb48a",tape:["#ffd23f","#ffe680"],frames:[
+  {s:"'25 3",t:"Flashback: RAMCore",l:"Joy and I built a campus app with a shuttle tracker, tutoring scheduler and an AI advisor. It took 1st at HT's first AICon and set up everything below.",b:"Fixing fragmentation is my whole thing. This is where I found that out.",tag:"last frame on the old roll",h:350},
+  {s:"'26 2",t:"Started teaching Beginner Python at HT",l:"I built a site so my students could revisit concepts outside class. 12 of them forked it.",b:"First time being the one at the front of the room. Turns out I love it.",tag:"teaching",h:20},
+  {s:"'26 3",t:"Texas Differential Equations Conference",l:"An undergrad at UTSA in a room built for faculty and PhDs, while taking DFE for the first time.",b:"Someone used PDEs to animate dinosaurs. I was not ready.",tag:"research",h:40},
+  {s:"'26 3",t:"HBCU AICon, year two",l:"Spoke on two panels, then pitched Engage with Joy and placed 3rd. Back to back after last year's 1st.",b:"RAMS, are we ready to engage?",tag:"pitch",h:200},
+  {s:"'26 3",t:"HBCU Battle of the Brains",l:"Same week as AICon, so we ran between both. Built ArcanAI with my team and left with the Dell Success Scholarship.",b:"Every single one of us won something at AICon that week too.",tag:"competition",h:280},
+  {s:"'26 3",t:"NSBE National Convention",l:"Sponsored by the HT Math department. The best session was Micron's, because they let students do the talking.",b:"Nothing replaces being in one room with all of us.",tag:"NSBE",h:10},
+  {s:"'26 4",t:"Finished the EVHybridNoire Fellowship",l:"Our paper, HT E-Hub, lays out EV charging and better bikeshare for campus, built on a survey of 83 people.",b:"Clean energy, but make it equitable.",tag:"fellowship",h:120},
+  {s:"'26 4",t:"Became a Break Through Tech AI Fellow",l:"ML labs all summer, then a real AI Studio project in the fall.",b:"The start of my ML era.",tag:"fellowship",h:300}
+ ]},
+ {id:"summer",name:"Roll two: <em>summer</em>",scribble:"the quiet era on GitHub",sub:"May to August, on the light table.",bg:"#073b45",hi:"#7fe3e0",hi2:"#ffd23f",tape:["#ff6f91","#ffa3bd"],frames:[
+  {s:"'26 5",t:"Back at Salesforce",l:"My second internship there, this time as a software engineer on the Flow Automation Debug team.",b:"Same company, bigger scope.",tag:"internship",h:205},
+  {s:"'26 8",t:"Shipped Static ID Lookup",l:"Closed an IdeaExchange request open since 2021 with 1,133 votes. Admins can finally debug flows that need a CampaignMember record.",b:"Five years of people asking. Done.",tag:"shipped",h:215},
+  {s:"'26 7",t:"AI Odyssey win, top 5 at the intern hackathon",l:"Two competitions squeezed in between sprints.",b:"Couldn't stay away from a competition even on the job.",tag:"competition",h:30}
+ ]},
+ {id:"fall",name:"Roll three: <em>fall</em>",scribble:"senior year, full speed",sub:"September to December, in the fixer.",bg:"#2a1f0c",hi:"#ff9f1c",hi2:"#ffd9a0",tape:["#7fe3e0","#b9f3f1"],frames:[
+  {s:"'26 9",t:"Said yes to Salesforce, full time",l:"Senior year started with a job lined up.",b:"Officially part of Salesforce as of December 9.",tag:"offer",h:200},
+  {s:"'26 10",t:"LPL × AWS hackathon",l:"Five of us built Transition Copilot end to end in 24 hours. I owned the business case.",b:"Rules decide, AI explains, humans approve.",tag:"hackathon",h:25},
+  {s:"'26 10",t:"SBT case competition finals",l:"Pitched NaYo, a check-in device for older adults living alone, no smartphone needed. I also played a 76-year-old grandma in our skit.",b:"For the next 49 seconds, I am 76 years old.",tag:"pitch",h:330},
+  {s:"'26 10",t:"Passed the Collegiate 100 torch",l:"Stepped down as president and stayed on to support. Still leading NSBE, newly rechartered, plus Women in Tech and Math & Data Science.",b:"Leading also means knowing when to hand it off.",tag:"leadership",h:0},
+  {s:"'26 11",t:"Python Demo Day",l:"My students demoed apps they built from scratch, then took questions from their classmates.",b:"Watching them explain their own code made the whole semester worth it.",tag:"teaching",h:45},
+  {s:"'26 12",t:"AI Studio finals",l:"I ran the live demo of our Miami neighborhood recommender. It refused all 29 fair-housing violation prompts.",b:"When an AI answers confidently about housing, is it backed by data? Ours is.",tag:"demo",h:180},
+  {s:"'26 12",t:"Grades are in: still a 4.0",l:"And I finished NVIDIA's Deep Learning 101 the same week.",b:"Still up.",tag:"school",h:35}
+ ]}
+];
+const STATS=[
+ {n:"1,133",p:"votes on the IdeaExchange request I closed at Salesforce",pick:1},
+ {n:"4.0",p:"GPA, still, after this semester",pick:1},
+ {n:"29/29",p:"fair-housing violation prompts our AI Studio tool refused",pick:1},
+ {n:"24h",p:"to build Transition Copilot end to end",pick:0},
+ {n:"3",p:"orgs I lead right now: NSBE, Women in Tech, Math & Data Science",pick:0},
+ {n:"83",p:"people we surveyed for the HT E-Hub paper",pick:0},
+ {n:"2",p:"AICon panels I spoke on",pick:0},
+ {n:"12",p:"students who forked my Python class site",pick:0}
+];
+const MONTHS=[["Jan",30],["Feb",83],["Mar",68],["Apr",18],["May",27],["Jun",0],["Jul",3],["Aug",4],["Sep",23],["Oct",70],["Nov",95],["Dec",37]];
+const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const root=document.documentElement;
+root.style.setProperty("--grainbg","url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E\")");
+const phBg=h=>`--g:radial-gradient(90% 90% at 30% 20%,hsl(${h} 85% 62%),hsl(${(h+40)%360} 65% 30%) 70%,hsl(${(h+60)%360} 50% 14%))`;
+
+/* hero stack */
+document.getElementById("heroStack").innerHTML=[[20,"'26 3","march, i think"],[200,"'26 8","summer of shipping"],[330,"'26 12","still up"]].map(([h,s,c],i)=>`<div class="snap"><span class="tape" style="--t1:${["#ffd23f","#7fe3e0","#ff6f91"][i]};--t2:${["#ffe680","#b9f3f1","#ffa3bd"][i]}"></span><div class="photo" style="aspect-ratio:4/5"><div class="ph" style="${phBg(h)};opacity:1;filter:none"></div><span class="stamp" style="opacity:1">${s}</span></div><span class="hand">${c}</span></div>`).join("");
+
+/* film ribbons + rolls */
+const ribbon=(txt,rev)=>`<div class="ribbon${rev?" rev":""}" aria-hidden="true"><div class="track">${Array(2).fill(Array(8).fill(txt).join("<span>◂ ▸</span>")).map(x=>`<span>${x}</span>`).join("")}</div></div>`;
+let k=0;
+document.getElementById("rolls").innerHTML=ROLLS.map((r,ri)=>ribbon(`AYO 2026  ROLL ${ri+1}  ${r.id.toUpperCase()}  ${r.frames.length} EXP`,ri%2)+`
+<section class="roll" id="${r.id}" data-ri="${ri}" aria-labelledby="${r.id}-h"><div class="wrap">
+ <div class="head"><div><h2 id="${r.id}-h">${r.name}</h2><span class="scribble">${esc(r.scribble)}</span></div><p>${esc(r.sub)}</p></div>
+ <div class="prints">${r.frames.map(f=>{k++;return `
+  <button class="print" type="button" aria-pressed="false" aria-label="${esc(f.t)}. Tap to flip and read the back.">
+   <span class="tape" style="--t1:${r.tape[0]};--t2:${r.tape[1]};rotate:${(k*37%11)-5}deg"></span>
+   <div class="card">
+    <div class="face front">
+     <div class="photo">${f.img?`<img src="${f.img}" alt="${esc(f.alt||f.t)}">`:`<div class="ph hand" style="${phBg(f.h)}"><div>${esc(f.tag)}<small>photo coming soon</small></div></div>`}<span class="stamp">${f.s}</span></div>
+     <h3><span class="dymo">${esc(f.t)}</span></h3><p class="line">${esc(f.l)}</p><span class="flip">tap to flip ↻</span>
+    </div>
+    <div class="face back" aria-hidden="true">
+     <p class="note hand">${esc(f.b)}</p>
+     <div class="meta"><span>frame ${k} of 18</span><span>${esc(f.tag)}</span></div>
+    </div>
+   </div>
+  </button>`}).join("")}</div>
+</div></section>`).join("")+ribbon("CONTACT SHEET  ▸  NUMBERS  ▸  GITHUB",0);
+
+document.querySelectorAll(".print").forEach(b=>b.addEventListener("click",()=>{
+ const on=b.getAttribute("aria-pressed")!=="true";
+ b.setAttribute("aria-pressed",on);
+ b.querySelector(".back").setAttribute("aria-hidden",!on);
+ b.querySelector(".front").setAttribute("aria-hidden",on);
+}));
+
+/* prints develop as they come into view */
+const devObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("shown");devObs.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll(".print").forEach(p=>devObs.observe(p));
+
+/* page color follows the roll you're in */
+const setTheme=r=>{root.style.setProperty("--bg",r.bg);root.style.setProperty("--hi",r.hi);root.style.setProperty("--hi2",r.hi2)};
+const base={bg:"#3a0d12",hi:"#ff6f91",hi2:"#ffb48a"};
+const rollObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setTheme(ROLLS[+e.target.dataset.ri])}),{rootMargin:"-45% 0px -45% 0px"});
+document.querySelectorAll(".roll").forEach(s=>rollObs.observe(s));
+const topObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setTheme(base)}),{rootMargin:"-45% 0px -45% 0px"});
+topObs.observe(document.getElementById("top"));
+
+/* commit bars */
+const max=Math.max(...MONTHS.map(m=>m[1]));
+document.getElementById("bars").innerHTML=MONTHS.map(([m,v],i)=>{const gap=i>=5&&i<=7;return `<div class="bar${gap?" gap":""}" aria-hidden="true">${gap?"":`<b>${v}</b>`}<i style="height:${gap?100:Math.max(1,v/max*86)}%;transition-delay:${i*70}ms"></i><span>${m}</span></div>`}).join("")+`<div class="gapnote hand" aria-hidden="true">at Salesforce ☀</div>`;
+const graph=document.getElementById("graph");
+const gObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){graph.classList.add("on");gObs.disconnect()}}),{threshold:.3});gObs.observe(graph);
+
+/* contact sheet */
+const loop=()=>{const r=()=>(Math.random()*10-5).toFixed(1);return `M ${70+ +r()} ${12+ +r()} C ${150+ +r()} ${0+ +r()}, ${215+ +r()} ${30+ +r()}, ${205+ +r()} ${65+ +r()} S ${130+ +r()} ${118+ +r()}, ${60+ +r()} ${108+ +r()} S ${0+ +r()} ${55+ +r()}, ${30+ +r()} ${25+ +r()} S ${120+ +r()} ${2+ +r()}, ${160+ +r()} ${18+ +r()}`};
+document.getElementById("cells").innerHTML=STATS.map((s,i)=>`<div class="cell"><span class="no">${i+1}A</span>${s.pick?`<span class="pick hand" aria-hidden="true">${["yes!","still!!","all of them"][i]}</span>`:""}<div class="n">${s.n}${s.pick?`<svg viewBox="0 0 220 120" preserveAspectRatio="none" aria-hidden="true"><path d="${loop()}"/></svg>`:""}</div><p>${esc(s.p)}</p></div>`).join("");
+const sheet=document.getElementById("sheet");
+const sObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sheet.classList.add("marked");sObs.disconnect()}}),{threshold:.3});sObs.observe(sheet);
+
+/* ---------- Develop your own ---------- */
+const LS="ayo26-myroll";
+let mine;
+try{mine=JSON.parse(localStorage.getItem(LS))}catch(e){}
+if(!mine||!Array.isArray(mine.m))mine={name:"",m:[{t:"",mo:"",l:""},{t:"",mo:"",l:""},{t:"",mo:"",l:""}]};
+const box=document.getElementById("moments"),yname=document.getElementById("yname");
+yname.value=mine.name||"";
+function renderForm(){
+ box.innerHTML=mine.m.map((m,i)=>`<div class="moment" data-i="${i}">
+  <div><label for="mt${i}">Moment ${i+1}</label><input id="mt${i}" data-f="t" maxlength="40" placeholder="${["Ran my first 10K","Got the internship","Moved into my own place"][i%3]}"></div>
+  <div><label for="mm${i}">Month</label><select id="mm${i}" data-f="mo"><option value="">Month</option>${MN.map((n,j)=>`<option value="${j+1}">${n}</option>`).join("")}</select></div>
+  <div class="full"><label for="ml${i}">Why it mattered</label><input id="ml${i}" data-f="l" maxlength="80" placeholder="One line is plenty"></div></div>`).join("");
+ mine.m.forEach((m,i)=>{box.querySelector(`#mt${i}`).value=m.t;box.querySelector(`#mm${i}`).value=m.mo;box.querySelector(`#ml${i}`).value=m.l});
+ document.getElementById("addM").disabled=mine.m.length>=5;
+}
+renderForm();
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(mine))}catch(e){}};
+box.addEventListener("input",e=>{const el=e.target,row=el.closest(".moment");if(!row)return;mine.m[+row.dataset.i][el.dataset.f]=el.value;save();schedule()});
+yname.addEventListener("input",()=>{mine.name=yname.value;save();schedule()});
+document.getElementById("addM").addEventListener("click",()=>{if(mine.m.length<5){mine.m.push({t:"",mo:"",l:""});renderForm();save();schedule();box.querySelector(`#mt${mine.m.length-1}`).focus()}});
+document.getElementById("clearM").addEventListener("click",()=>{mine={name:"",m:[{t:"",mo:"",l:""},{t:"",mo:"",l:""},{t:"",mo:"",l:""}]};yname.value="";renderForm();save();schedule()});
+
+const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;
+const ctx=cv.getContext("2d");
+const hues=[350,190,35,280,140];
+function wrapText(t,x,y,w,lh,maxL){const words=t.split(/\s+/);let line="",n=0;for(const wd of words){const test=line?line+" "+wd:wd;if(ctx.measureText(test).width>w&&line){ctx.fillText(line,x,y);y+=lh;line=wd;if(++n>=maxL-1)break}else line=test}if(line&&n<maxL)ctx.fillText(line,x,y)}
+function draw(){
+ const items=mine.m.filter(m=>m.t.trim());
+ const list=items.length?items:[{t:"Your first moment",mo:"1",l:"Type on the left and it develops here"}];
+ const bg=ctx.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,"#3a0d12");bg.addColorStop(.55,"#5a1a4a");bg.addColorStop(1,"#2b1250");
+ ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);
+ const lk=ctx.createRadialGradient(980,60,10,980,60,520);lk.addColorStop(0,"rgba(255,120,60,.55)");lk.addColorStop(1,"rgba(255,120,60,0)");ctx.fillStyle=lk;ctx.fillRect(0,0,1080,1350);
+ const nm=(mine.name||"").trim();
+ ctx.fillStyle="#fffdf8";ctx.font="84px Gloock";ctx.textBaseline="alphabetic";
+ ctx.fillText(nm?`${nm}'s 2026,`:"My 2026,",80,160);
+ ctx.save();ctx.translate(150,250);ctx.rotate(-.06);ctx.fillStyle="#ffb48a";ctx.font="96px 'Nanum Pen Script'";ctx.fillText("developed.",0,0);ctx.restore();
+ const top=310,bottom=1240,stripX=80,stripW=920;
+ ctx.fillStyle="#1a0d0a";ctx.fillRect(stripX,top,stripW,bottom-top);
+ ctx.fillStyle="#3a0d12";
+ for(let y=top+18;y<bottom-10;y+=34){ctx.beginPath();ctx.roundRect(stripX+14,y,18,20,4);ctx.fill();ctx.beginPath();ctx.roundRect(stripX+stripW-32,y,18,20,4);ctx.fill()}
+ const n=list.length,gap=18,fh=Math.min(300,(bottom-top-40-gap*(Math.max(n,3)-1))/Math.max(n,3));
+ for(let i=n;i<3;i++){const y=top+20+i*(fh+gap);ctx.fillStyle="#120504";ctx.fillRect(stripX+50,y,stripW-100,fh)}
+ list.forEach((m,i)=>{
+  const y=top+20+i*(fh+gap),x=stripX+50,w=stripW-100,h=hues[i%5];
+  const g=ctx.createRadialGradient(x+w*.3,y+fh*.2,10,x+w*.3,y+fh*.2,w*.8);g.addColorStop(0,`hsl(${h} 85% 62%)`);g.addColorStop(.6,`hsl(${(h+40)%360} 65% 30%)`);g.addColorStop(1,`hsl(${(h+60)%360} 50% 14%)`);
+  ctx.fillStyle=g;ctx.fillRect(x,y,w,fh);ctx.fillStyle="rgba(0,0,0,.25)";ctx.fillRect(x,y,w,fh);
+  const ts=Math.min(30,fh*.17);ctx.font=`${ts}px 'Special Elite'`;
+  const tt=m.t.trim(),tw=Math.min(ctx.measureText(tt).width,w-80);
+  ctx.fillStyle="#1d1416";ctx.fillRect(x+24,y+22,tw+28,ts+18);ctx.fillStyle="#fff";ctx.fillText(tt,x+38,y+22+ts+4,w-80);
+  if(m.l&&m.l.trim()&&fh>120){ctx.font=`${Math.min(46,fh*.24)}px 'Nanum Pen Script'`;ctx.fillStyle="#fffdf8";wrapText(m.l.trim(),x+28,y+ts+30+Math.min(60,fh*.3),w-56,Math.min(44,fh*.22),fh>200?2:1)}
+  if(m.mo){ctx.font=`${Math.min(34,fh*.2)}px "Share Tech Mono"`;ctx.fillStyle="#ff8a1f";ctx.shadowColor="rgba(255,138,31,.8)";ctx.shadowBlur=10;const st=`'26 ${m.mo}`;ctx.fillText(st,x+w-ctx.measureText(st).width-22,y+fh-18);ctx.shadowBlur=0}
+ });
+ ctx.font="22px 'Share Tech Mono'";ctx.fillStyle="#e0a46b";ctx.fillText(`${n} EXP   ▸ developed with ayo's 2026`,80,1295);
+ const url=cv.toDataURL("image/png");
+ document.getElementById("outImg").src=url;document.getElementById("saveImg").href=url;
+}
+let t0;function schedule(){clearTimeout(t0);t0=setTimeout(draw,120)}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(draw);
+draw();
+document.getElementById("copyText").addEventListener("click",async e=>{
+ const items=mine.m.filter(m=>m.t.trim());
+ const txt=`${(mine.name||"My").trim()}${mine.name?"'s":""} 2026, developed:\n`+items.map(m=>`${m.mo?MN[m.mo-1]+": ":""}${m.t}${m.l?" ("+m.l+")":""}`).join("\n");
+ try{await navigator.clipboard.writeText(txt);e.target.textContent="Copied"}catch(err){e.target.textContent="Copy blocked here"}
+ setTimeout(()=>e.target.textContent="Copy as text",1800);
+});
+
+/* ---------- Memory wall ---------- */
+const sel=document.getElementById("wMonth");sel.innerHTML=MN.map((n,j)=>`<option value="${j+1}">${n}</option>`).join("");sel.value=String(new Date().getMonth()+1);
+const pins=document.getElementById("pins"),st=document.getElementById("wStatus"),wf=document.getElementById("wallForm");
+const on=!!(WALL.url&&WALL.key);
+const H={apikey:WALL.key,Authorization:"Bearer "+WALL.key,"Content-Type":"application/json"};
+function renderPins(rows){
+ if(!rows.length){pins.innerHTML="";st.textContent="No frames yet. Be the first to pin one.";return}
+ st.textContent="";pins.innerHTML="";
+ rows.forEach((r,i)=>{const d=document.createElement("div");d.className="pin";
+  const tp=document.createElement("span");tp.className="tape";tp.style.cssText=`--t1:${["#ffd23f","#7fe3e0","#ff6f91"][i%3]};--t2:${["#ffe680","#b9f3f1","#ffa3bd"][i%3]}`;
+  const sq=document.createElement("div");sq.className="sq hand";sq.textContent=r.note;
+  const s=document.createElement("span");s.className="stamp";s.textContent=`'26 ${r.month||""}`;sq.appendChild(s);
+  const p=document.createElement("p");p.textContent="from "+r.name;d.append(tp,sq,p);pins.appendChild(d)});
+}
+async function load(){
+ try{const res=await fetch(`${WALL.url}/rest/v1/frames?select=name,month,note,created_at&order=created_at.desc&limit=60`,{headers:H});
+  if(!res.ok)throw 0;renderPins(await res.json())}catch(e){st.textContent="The wall didn't load. Refresh to try again."}
+}
+if(on){load()}else{
+ [...wf.elements].forEach(el=>el.disabled=true);
+ st.textContent="Pinning opens on the live site. You can still develop your own roll above.";
+}
+wf.addEventListener("submit",async e=>{
+ e.preventDefault();if(!on)return;
+ const body={name:wf.wName.value.trim().slice(0,30),month:+sel.value,note:wf.wNote.value.trim().slice(0,140)};
+ if(!body.name||!body.note)return;
+ const b=document.getElementById("wSend");b.disabled=true;st.textContent="Pinning…";
+ try{const res=await fetch(`${WALL.url}/rest/v1/frames`,{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify(body)});
+  if(!res.ok)throw 0;wf.wNote.value="";await load();st.textContent="Pinned. Thanks for being part of my 2026."}
+ catch(err){st.textContent="That didn't pin. Check your connection and try again."}
+ b.disabled=false;
+});
+}
+</script>
+</body>
+</html>
