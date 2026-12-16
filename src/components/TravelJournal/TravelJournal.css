@@ -112,6 +112,18 @@
   color: #fff;
 }
 
+.journal-group {
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0.5rem 0 1rem;
+  color: var(--paper-ink);
+}
+
+.journal-grid + .journal-group {
+  margin-top: 2.25rem;
+}
+
 .journal-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -232,12 +244,6 @@
   50% { box-shadow: 0 0 0 4px rgba(255, 214, 120, 0.45), 0 3px 8px rgba(0, 0, 0, 0.18); }
 }
 
-.postcard-rank.unranked {
-  background: #fff;
-  color: #6b3fa0;
-  font-weight: 700;
-  font-size: 0.72rem;
-}
 
 .postcard-body {
   position: relative;
@@ -329,7 +335,19 @@
 
   .journal-head h3 { font-size: 1.6rem; }
 
-  .journal-grid {
+  .journal-group {
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0.5rem 0 1rem;
+  color: var(--paper-ink);
+}
+
+.journal-grid + .journal-group {
+  margin-top: 2.25rem;
+}
+
+.journal-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem 0.75rem;
   }
@@ -339,7 +357,19 @@
 }
 
 @media (max-width: 480px) {
-  .journal-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .journal-group {
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0.5rem 0 1rem;
+  color: var(--paper-ink);
+}
+
+.journal-grid + .journal-group {
+  margin-top: 2.25rem;
+}
+
+.journal-grid { grid-template-columns: 1fr; gap: 1.25rem; }
   .postcard-photo { aspect-ratio: 16 / 9; }
   .postcard-next { min-height: 150px; }
 }

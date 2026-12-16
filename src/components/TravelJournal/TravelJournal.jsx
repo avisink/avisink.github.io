@@ -33,9 +33,11 @@ const Postcard = ({ place, index }) => {
             <small>photos coming soon</small>
           </div>
         )}
-        <span className={`postcard-rank ${place.rank ? '' : 'unranked'} ${place.rank === 1 ? 'top' : ''}`}>
-          {place.rank === 1 ? '👑 #1 fave' : place.rank ? `#${place.rank}` : 'rank TBD 👀'}
-        </span>
+        {place.rank && (
+          <span className={`postcard-rank ${place.rank === 1 ? 'top' : ''}`}>
+            {place.rank === 1 ? '👑 #1 fave' : `#${place.rank}`}
+          </span>
+        )}
       </div>
       <div className="postcard-body">
         <div className="postcard-stamp" aria-hidden="true">
@@ -66,6 +68,14 @@ const Postcard = ({ place, index }) => {
   )
 }
 
+const NextStop = ({ index }) => (
+  <article className="postcard postcard-next" style={{ '--n': index }}>
+    <span aria-hidden="true">🧳</span>
+    <p>next stop?</p>
+    <small>send me somewhere with good tiramisu</small>
+  </article>
+)
+
 const TravelJournal = ({ onClose }) => {
   const [sort, setSort] = useState('rank')
   const closeRef = useRef(null)
@@ -82,8 +92,8 @@ const TravelJournal = ({ onClose }) => {
     }
   }, [onClose])
 
-  const places = sort === 'rank' ? [...travels].sort(byRank) : travels
-  const ranked = travels.filter((t) => t.rank).length
+  const topFive = travels.filter((t) => t.rank).sort(byRank)
+  const rest = travels.filter((t) => !t.rank)
 
   return createPortal(
     <div className="journal-backdrop" onClick={onClose}>
@@ -100,7 +110,6 @@ const TravelJournal = ({ onClose }) => {
             <h3 id="journal-title">✈️ my travel journal</h3>
             <p className="journal-sub">
               {travels.length} stops · {STATES_VISITED.length} states + D.C. · {TIMELINE_CITY_COUNT} cities on my map
-              {ranked > 0 ? ` · ${ranked} ranked` : ' · rankings loading…'}
             </p>
           </div>
           <button ref={closeRef} type="button" className="journal-close" onClick={onClose} aria-label="Close travel journal">
@@ -110,23 +119,37 @@ const TravelJournal = ({ onClose }) => {
 
         <div className="journal-sort" role="group" aria-label="Sort cities">
           <button type="button" className={sort === 'rank' ? 'on' : ''} onClick={() => setSort('rank')}>
-            🏆 by ranking
+            🏆 top 5 first
           </button>
           <button type="button" className={sort === 'trip' ? 'on' : ''} onClick={() => setSort('trip')}>
             🗓️ most recent
           </button>
         </div>
 
-        <div className="journal-grid">
-          {places.map((place, i) => (
-            <Postcard key={place.city} place={place} index={i} />
-          ))}
-          <article className="postcard postcard-next" style={{ '--n': places.length }}>
-            <span aria-hidden="true">🧳</span>
-            <p>next stop?</p>
-            <small>send me somewhere with good tiramisu</small>
-          </article>
-        </div>
+        {sort === 'rank' ? (
+          <>
+            <h4 className="journal-group">🏆 my top 5</h4>
+            <div className="journal-grid">
+              {topFive.map((place, i) => (
+                <Postcard key={place.city} place={place} index={i} />
+              ))}
+            </div>
+            <h4 className="journal-group">✨ everywhere else (no ranking, they&apos;re all cute)</h4>
+            <div className="journal-grid">
+              {rest.map((place, i) => (
+                <Postcard key={place.city} place={place} index={i} />
+              ))}
+              <NextStop index={rest.length} />
+            </div>
+          </>
+        ) : (
+          <div className="journal-grid">
+            {travels.map((place, i) => (
+              <Postcard key={place.city} place={place} index={i} />
+            ))}
+            <NextStop index={travels.length} />
+          </div>
+        )}
       </div>
     </div>,
     document.body

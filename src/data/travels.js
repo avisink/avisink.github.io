@@ -3,7 +3,7 @@
 // HOW TO ADD OR EDIT A CITY
 // 1. Put photos in public/travel/<city-slug>/ (jpg or webp, ideally under ~400 KB each).
 // 2. Add an entry below. `photos` are paths starting with /travel/...
-// 3. `rank`: 1 = favorite city ever. Leave it out if it's not ranked yet.
+// 3. `rank`: only for my top 5 (1 = favorite). Everyone else gets no rank.
 // 4. `tiramisu`: 0-5 slices, how good the tiramisu situation was 🍰 (optional).
 // 5. `also`: smaller towns visited on the same trip, shown as little chips.
 //
