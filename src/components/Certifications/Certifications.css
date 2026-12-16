@@ -1,95 +1,130 @@
 .certifications-section {
   background: var(--bg-secondary);
+  min-height: auto;
 }
 
-.certifications-content {
-  display: flex;
+.certifications-section .container {
+  width: 100%;
+}
+
+.certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
   justify-content: center;
-  margin-top: 2rem;
+  gap: 1.5rem;
+  margin-top: 4rem;
+  align-items: stretch;
 }
 
-.certification-card {
+.cert-card {
+  height: 100%;
   background: var(--bg-tertiary);
   border: 2px solid var(--border-color);
   border-radius: 16px;
-  padding: 3rem 2rem;
-  text-align: center;
-  max-width: 600px;
+  padding: 1.25rem 1.25rem 1.1rem;
+  display: flex;
+  flex-direction: column;
   transition: var(--transition);
-  position: relative;
-  overflow: hidden;
 }
 
-.certification-card::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: conic-gradient(from 0deg, transparent, rgba(135, 71, 194, 0.15), transparent);
-  animation: rotate 10s linear infinite;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.certification-card:hover::before {
-  opacity: 1;
-}
-
-@keyframes rotate {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.certification-card:hover {
-  transform: translateY(-8px);
+.cert-peek:hover .cert-card,
+.cert-card-more:hover {
+  transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
   border-color: var(--primary-color);
 }
 
-.cert-icon {
-  font-size: 4rem;
-  color: var(--primary-color);
-  margin-bottom: 1.5rem;
-  display: block;
-  position: relative;
-  z-index: 1;
-  transition: var(--transition);
+.cert-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
 }
 
-.certification-card:hover .cert-icon {
-  transform: scale(1.1) rotate(10deg);
+.cert-card-icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
 }
 
-.certification-card p {
-  font-size: 1.1rem;
-  color: var(--text-primary);
-  position: relative;
-  z-index: 1;
-  line-height: 1.8;
-}
-
-.cert-link {
-  color: var(--primary-color);
-  text-decoration: none;
+.cert-card-date {
+  font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(135, 71, 194, 0.18);
+  color: var(--primary-color);
+}
+
+.cert-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.cert-card-issuer {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.cert-card-detail {
+  font-size: 0.85rem;
+  color: var(--primary-color);
+  font-weight: 600;
+  margin-top: 0.35rem;
+}
+
+.cert-card-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.cert-card-actions .cert-peek-view {
+  text-decoration: none;
+}
+
+/* "more on LinkedIn" tile */
+.cert-card-more {
+  border-style: dashed;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 150px;
+  text-decoration: none;
+  color: var(--primary-color);
+  font-weight: 600;
+  position: relative;
+}
+
+.cert-card-more-icon {
+  font-size: 2rem;
+}
+
+.cert-card-more-sparkle {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  opacity: 0.35;
   transition: var(--transition);
-  border-bottom: 2px solid transparent;
 }
 
-.cert-link:hover {
-  border-bottom-color: var(--primary-color);
-  color: var(--accent-color);
+.cert-card-more:hover .cert-card-more-sparkle {
+  opacity: 1;
+  transform: rotate(20deg) scale(1.2);
 }
 
-@media (max-width: 768px) {
-  .certification-card {
-    padding: 2rem 1.5rem;
-  }
-
-  .cert-icon {
-    font-size: 3rem;
+@media (hover: none) {
+  .certifications-grid {
+    margin-top: 2rem;
   }
 }
