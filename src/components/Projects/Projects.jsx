@@ -5,6 +5,7 @@ import './Projects.css'
 const Projects = () => {
   const sectionRef = useRef(null)
   const [expandedCards, setExpandedCards] = useState(new Set())
+  const [showAll, setShowAll] = useState(false)
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -29,11 +30,75 @@ const Projects = () => {
     }
   }, [])
 
+  // The first FEATURED projects always show; the rest are "side quests" behind a toggle
+  const FEATURED = 9
   const projects = [
     {
+      title: 'Flow: Neighborhood Recommender',
+      emoji: '🏙️',
+      description: 'A responsible-AI prototype built with Flow that helps newcomers to Miami compare neighborhoods: a grounded recommender, an MCP server and an LLM agent. I built the evaluation harness (Precision@3/5, cosine similarity, budget-filter pass rate), the Census ACS data pulls, and an NLP theme extractor that powers the crowd_themes MCP tool.',
+      tags: ['Python', 'pandas', 'scikit-learn', 'MCP'],
+      link: 'https://github.com/Break-Through-Tech/Flow-1A-responsible-ai-prototype-for-personalized-neighborhood-recommendations',
+      type: 'github',
+      period: 'Sep 2026 – Dec 2026',
+      location: 'Break Through Tech AI Studio'
+    },
+    {
+      title: 'Texas Flu Season Model',
+      emoji: '🦠',
+      description: 'How much would a 20% cut in flu transmission for two weeks in December lower the peak of a Texas flu season? A mechanistic SIR model calibrated on CDC emergency-room data says about 2.1 percentage points of ER visits (95% interval 1.7 to 2.3). Validated on the held-out 2024–25 season, with a bootstrap interval, a convergence study and 8 verification tests.',
+      tags: ['Python', 'NumPy', 'Matplotlib', 'Modeling'],
+      link: 'https://github.com/avisink/COSC_4367_TX_Flu_Model',
+      type: 'github',
+      period: 'Fall 2026',
+      location: 'Huston-Tillotson University'
+    },
+    {
+      title: 'Patient Health Clustering',
+      emoji: '🩺',
+      description: 'Team final project for Intro to Data Science: unsupervised K-Means segmentation of 300 patients into three health profiles from six measurements (age, BMI, cholesterol, resting heart rate, exercise and sleep), read back in real units and visualized with PCA.',
+      tags: ['Python', 'scikit-learn', 'Matplotlib', 'Jupyter'],
+      link: 'https://github.com/avisink/COSC_3327_Patient_Clustering',
+      demoLink: 'https://colab.research.google.com/github/avisink/COSC_3327_Patient_Clustering/blob/main/Data_Science_Clustering_Final_Project.ipynb',
+      type: 'github',
+      period: 'Fall 2026',
+      location: 'Huston-Tillotson University'
+    },
+    {
+      title: 'Transition Copilot',
+      emoji: '📑',
+      description: 'Built with Team 16 at the LPL hackathon: an AWS-powered prototype that helps advisors review account-transfer packets. Textract pulls document evidence, Lambda runs deterministic checks, Amazon Bedrock (Nova Micro) explains the findings through a tool-using review assistant, and a human records the final decision.',
+      tags: ['React', 'Flask', 'AWS', 'Bedrock'],
+      link: 'https://github.com/BibAcharya05/Transition_Copilot',
+      type: 'github',
+      period: '2026',
+      location: 'LPL Hackathon'
+    },
+    {
+      title: 'RAMEngage',
+      emoji: '🐏',
+      description: 'A SwiftUI iOS app (built with Joy Itodo) that turns campus involvement at Huston-Tillotson into a game: students earn points for events, weekly challenges, volunteering and supporting East Austin businesses, then climb a campus leaderboard. Orgs post events and check students in with a QR code. The sequel to RamCore.',
+      tags: ['Swift', 'SwiftUI', 'iOS'],
+      link: 'https://github.com/avisink/RAMEngage',
+      type: 'github',
+      period: '2026',
+      location: 'Huston-Tillotson University'
+    },
+    {
+      title: 'PILOTForce',
+      emoji: '🧭',
+      description: 'Team 23 at the Futureforce Hackathon 2026: an agentic onboarding tool. Managers configure requirements, a Claude-powered agent generates a personalized checklist and watches progress, humans stay in the loop for approvals, and new hires build AI literacy from day one.',
+      tags: ['React', 'Node.js', 'Express', 'Claude API'],
+      link: 'https://github.com/Tofuwang45/PILOTforce',
+      type: 'github',
+      period: 'July 2026',
+      location: 'Futureforce Hackathon'
+    },
+    {
       title: 'VolunteerGo',
-      description: 'Collaborated in a team to develop VolunteerGo, a gamified web platform addressing the challenge of low long-term volunteer engagement. Designed and implemented core features to boost user interaction, aiming to improve volunteer retention through rewards-based participation tracking and community-building tools.',
-      icon: '/images/data_analysis_icon.png',
+      emoji: '🤝',
+      description: 'A team-built, gamified volunteer-matching platform tackling low long-term volunteer engagement, with embedding-based opportunity search, rewards-based participation tracking and community-building tools.',
+      tags: ['React', 'Node.js', 'Python', 'Firebase'],
       link: 'https://github.com/ftl-pod/VolunteerGo',
       demoLink: 'https://www.loom.com/share/5354b615e44840668194fdd97f940cff',
       type: 'github',
@@ -42,8 +107,9 @@ const Projects = () => {
     },
     {
       title: 'RamCore',
-      description: 'Taking 1st place with my teammate, RamCore was built for the 2025 HBCU Apple Coding Club competition at Huston-Tillotson\'s Inaugural AiCON. A comprehensive campus app featuring a real-time shuttle tracker with rideshare feature, Rammy (AI chatbot powered by Gemini LLM for advisor assistance), and tutoring schedule feature. Designed to address unique HBCU campus challenges.',
-      icon: '/images/machine_learning_icon.png',
+      emoji: '🏆',
+      description: 'Taking 1st place with my teammate, RamCore was built for the 2025 HBCU Apple Coding Club competition at Huston-Tillotson\'s Inaugural AiCON. A campus app with a real-time shuttle tracker and rideshare feature, Rammy (an AI chatbot powered by Gemini for advisor assistance), and tutoring schedules, designed around HBCU campus life.',
+      tags: ['Swift', 'iOS', 'Gemini'],
       link: 'https://github.com/avisink/RamCore',
       demoLink: 'https://drive.google.com/file/d/1wdEnz3cOgaMzlHpZaIJewbC0z0g3_YiL/view?usp=sharing',
       type: 'github',
@@ -52,8 +118,9 @@ const Projects = () => {
     },
     {
       title: 'Health Risk Intelligence Platform',
-      description: 'An exploratory analysis of health datasets with dashboard creation. Analyzes different age groups from US states and territories to form a prediction dashboard where users can input their health info (age group, state, BMI, lifestyle) to see risk levels for diseases like diabetes, heart attack, COPD, etc. Features ML clustering with KMeans, PCA, and comprehensive health persona discovery.',
-      icon: '/images/data_analysis_icon.png',
+      emoji: '❤️‍🩹',
+      description: 'Unsupervised health-persona discovery on 246K survey records: K-Means and PCA clustering across age groups and US states and territories, heading toward a dashboard where you enter your info (age group, state, BMI, lifestyle) and see risk levels for diabetes, heart attack, COPD and more. Work in progress.',
+      tags: ['Python', 'pandas', 'scikit-learn'],
       link: 'https://github.com/avisink/Health_ML_Project',
       type: 'github',
       period: 'Ongoing',
@@ -61,26 +128,29 @@ const Projects = () => {
     },
     {
       title: 'StudyBuddy',
-      description: 'An innovative AI-powered learning platform that automatically converts notes into interactive quizzes. Features multiple study modes (Multiple Choice, Fill-in-the-Blanks, True/False), adaptive learning, progress tracking, dark/light mode, file organization, and mobile-responsive design.',
-      icon: '/images/data_analysis_icon.png',
-      link: '#',
+      emoji: '📝',
+      description: 'Paste your notes, get a quiz. Generates multiple-choice, true/false, fill-in-the-blank and short-answer questions at three difficulty levels, powered locally by Ollama and Llama 3, with a built-in fallback so it still works offline.',
+      tags: ['Python', 'Flask', 'Llama 3'],
+      link: 'https://github.com/avisink/aistudybuddy',
       type: 'github',
-      period: 'Ongoing',
+      period: '2025',
       location: 'Remote'
     },
     {
       title: 'ireNet',
-      description: 'A group project to practice making databases. Irenet is a simplified full-stack service that matches donors (who want to give items like canned food, clothes, or supplies) with organizations that help distribute them.',
-      icon: '/images/data_analysis_icon.png',
+      emoji: '📦',
+      description: 'A group project to practice building databases: a simplified full-stack service that matches donors (who want to give items like canned food, clothes or supplies) with the organizations that distribute them.',
+      tags: ['SQL', 'Full-stack'],
       link: 'https://github.com/avisink/irenet',
       type: 'github',
       period: '2025',
       location: 'Remote'
     },
     {
-      title: 'Object Detection Algorithm for Robotics Competition (ASABE)',
-      description: 'Developed a high-accuracy object detection and classification algorithm using OpenCV, demonstrating strong problem-solving and attention to detail to enhance robot performance. Integrated RTSP video streaming, CSV data logging, and custom launch files.',
-      icon: '/images/machine_learning_icon.png',
+      title: 'Object Detection for Robotics (ASABE)',
+      emoji: '🤖',
+      description: 'A high-accuracy object detection and classification algorithm built with OpenCV to boost our robot\'s performance at the ASABE robotics competition, with RTSP video streaming, CSV data logging and custom launch files.',
+      tags: ['Python', 'OpenCV', 'Jetson Nano'],
       link: 'https://github.com/A-wakil/src/tree/main/jetson_ayo',
       type: 'github',
       period: 'January 2024 – June 2024',
@@ -88,27 +158,30 @@ const Projects = () => {
     },
     {
       title: 'Data Analysis Projects (DataCamp & NSDC)',
-      description: 'Currently processing and analyzing large datasets (NYC transportation data) using Python and geospatial mapping to identify trends, patterns, and anomalies. Developed dashboards summarizing key insights and supported data cleansing and quality assurance processes.',
-      icon: '/images/data_analysis_icon.png',
+      emoji: '📊',
+      description: 'Processing and analyzing large datasets (NYC transportation data) with Python and geospatial mapping to find trends, patterns and anomalies, plus dashboards summarizing key insights and support for data cleaning and quality checks.',
+      tags: ['Python', 'Geospatial', 'Dashboards'],
       link: 'https://www.datacamp.com/datalab/w/f11c19b8-2486-47d6-84a9-d6f3c43d746b/edit',
       type: 'external',
       period: '2022 – 2025',
       location: 'Remote'
     },
     {
-      title: 'Portfolio Website',
-      description: 'A modern, sophisticated React portfolio website with smooth animations, responsive design, and elegant UI. Built with React, Vite, and modern CSS. Features component-based architecture, intersection observer animations, and a professional design.',
-      icon: '/images/data_analysis_icon.png',
+      title: 'This Portfolio',
+      emoji: '💜',
+      description: 'The very site you are on: React and Vite, lots of purple, a constellation of hobbies, a graduation countdown, and more sparkles than strictly necessary.',
+      tags: ['React', 'Vite', 'CSS'],
       link: 'https://github.com/avisink/avisink.github.io',
       demoLink: 'https://avisink.github.io',
       type: 'github',
-      period: '2025',
+      period: '2025 – now',
       location: 'Remote'
     },
     {
       title: 'KudosBoard',
-      description: 'A full-stack group project to practice collaboration. Features include board creation and management, card posting with GIPHY integration, upvoting system, search and filter functionality, and category-based organization. Built with modern web technologies.',
-      icon: '/images/data_analysis_icon.png',
+      emoji: '🎉',
+      description: 'A full-stack group project to practice collaboration: create and manage boards, post cards with GIPHY GIFs, upvote, search and filter, and organize by category.',
+      tags: ['React', 'Node.js', 'PostgreSQL'],
       link: 'https://github.com/avisink/kudosboard',
       demoLink: 'https://www.loom.com/share/51c1bf5f61914477a2510b309a476ee6',
       type: 'github',
@@ -117,17 +190,19 @@ const Projects = () => {
     },
     {
       title: 'Sudoku Puzzle Solver',
-      description: 'A fully-featured Sudoku game built with Python and Pygame featuring an interactive GUI with an auto-solve algorithm, multiple difficulty levels that progressively increase in complexity, and built-in timers to track solving performance. The game includes a clean, user-friendly interface with intuitive controls for number placement and puzzle navigation.',
-      icon: '/images/sudoku_icon.png',
+      emoji: '🧩',
+      description: 'A Sudoku game in Python and Pygame with an interactive GUI, an auto-solve algorithm, difficulty levels that ramp up, built-in timers, and simple controls for placing numbers and moving around the puzzle.',
+      tags: ['Python', 'Pygame'],
       link: 'https://github.com/avisink/sudoku',
       type: 'github',
-      period: '2024 - 2025',
+      period: '2024 – 2025',
       location: 'Remote'
     },
     {
       title: 'Student Store',
-      description: 'A practice project focused on taking over existing code and resuming development using agile methodologies. Built a full-stack e-commerce application with Prisma and PostgreSQL. Features product and order management, CRUD operations, transaction handling, and a complete frontend integration with shopping cart functionality.',
-      icon: '/images/data_analysis_icon.png',
+      emoji: '🛍️',
+      description: 'Practice taking over existing code and continuing it with agile habits: a full-stack e-commerce app with product and order management, CRUD operations, transactions and a shopping cart.',
+      tags: ['Prisma', 'PostgreSQL', 'React'],
       link: 'https://github.com/avisink/student-store',
       demoLink: 'https://www.canva.com/design/DAGrgZQ-u84/1NDTPZcoLyDEMX-8wcW4XA/watch?utm_content=DAGrgZQ-u84&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h1fc28febb4',
       type: 'github',
@@ -136,8 +211,9 @@ const Projects = () => {
     },
     {
       title: 'Flixster',
-      description: 'A movie database application using The Movie Database API. Features include movie grid display, search functionality, sorting options, modal pop-ups with detailed movie information, embedded trailers, favorite and watched tracking, responsive design, and accessibility features. Deployed on Render.',
-      icon: '/images/data_analysis_icon.png',
+      emoji: '🎬',
+      description: 'A movie browser on The Movie Database API: a movie grid, search, sorting, detail pop-ups with embedded trailers, favorite and watched tracking, and responsive, accessible design. Deployed on Render.',
+      tags: ['React', 'TMDB API'],
       link: 'https://github.com/avisink/flixster-unit3',
       demoLink: 'https://avisink-flixster.onrender.com/',
       type: 'github',
@@ -146,8 +222,9 @@ const Projects = () => {
     },
     {
       title: 'Music Playlist Explorer',
-      description: 'An interactive music playlist application with dynamic rendering, playlist details modal, like functionality, shuffle songs feature, and a featured page with random playlist selection. Includes responsive design and smooth user interactions.',
-      icon: '/images/data_analysis_icon.png',
+      emoji: '🎧',
+      description: 'An interactive playlist app with dynamic rendering, a playlist details modal, likes, a shuffle button, and a featured page that picks a random playlist.',
+      tags: ['JavaScript', 'HTML/CSS'],
       link: 'https://github.com/avisink/music-playlist-explorer',
       demoLink: 'https://music-playlist-explorer-by-ayo.netlify.app/',
       type: 'github',
@@ -156,8 +233,9 @@ const Projects = () => {
     },
     {
       title: 'Globetrotter',
-      description: 'A travel website featuring destination information, top attractions, photo gallery, and guide pages (Food/Accommodations/Events). Built with Flexbox and CSS Grid, includes responsive design, interactive navigation with dropdown menus, travel newsletter form, and custom styling with Google Fonts.',
-      icon: '/images/data_analysis_icon.png',
+      emoji: '🌍',
+      description: 'A travel site with destination info, top attractions, a photo gallery and guide pages (food, stays, events), built with Flexbox and CSS Grid, dropdown navigation and a newsletter form.',
+      tags: ['HTML/CSS'],
       link: 'https://github.com/avisink/globetrotter',
       demoLink: 'https://drive.google.com/file/d/1Lnk492MH19kasvn8ZKx0cqiTdUCg00NJ/preview',
       type: 'github',
@@ -186,22 +264,18 @@ const Projects = () => {
           <span className="title-text">Projects</span>
         </h2>
         <div className="projects-grid">
-          {projects.map((project, index) => {
+          {(showAll ? projects : projects.slice(0, FEATURED)).map((project, index) => {
             const isExpanded = expandedCards.has(index)
             return (
               <div 
-                key={index} 
+                key={project.title}
                 className={`project-card ${isExpanded ? 'expanded' : ''}`}
                 onClick={() => toggleCard(index)}
               >
                 <div className="project-card-inner">
                   <div className="project-header">
                     <div className="project-icon-wrapper">
-                      <img 
-                        src={project.icon} 
-                        alt={`${project.title} icon`} 
-                        className="project-icon"
-                      />
+                      <span className="project-emoji" aria-hidden="true">{project.emoji}</span>
                     </div>
                     <div className="project-links" onClick={(e) => e.stopPropagation()}>
                       <a
@@ -238,19 +312,31 @@ const Projects = () => {
                       {project.location && <span className="project-location"> • {project.location}</span>}
                     </p>
                   )}
+                  {project.tags && (
+                    <ul className="project-tags" aria-label="Built with">
+                      {project.tags.map((tag) => (
+                        <li key={tag}>{tag}</li>
+                      ))}
+                    </ul>
+                  )}
                   <div className={`project-description-wrapper ${isExpanded ? 'expanded' : ''}`}>
                     <div className="project-description-content">
                       <p className="project-description">{project.description}</p>
                     </div>
                   </div>
                   <div className="project-expand-hint">
-                    {isExpanded ? 'Click to collapse' : 'Click to see more'}
+                    {isExpanded ? 'tap to fold ↑' : 'tap to read more ✨'}
                   </div>
                 </div>
                 <div className="project-reveal-effect"></div>
               </div>
             )
           })}
+        </div>
+        <div className="projects-more">
+          <button type="button" className="projects-more-btn" onClick={() => setShowAll((v) => !v)}>
+            {showAll ? 'fold the side quests back up ↑' : `✨ ${projects.length - FEATURED} more side quests`}
+          </button>
         </div>
       </div>
     </section>

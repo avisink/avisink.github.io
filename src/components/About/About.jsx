@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import ShuffleText from '../ShuffleText/ShuffleText'
 import InteractiveCard from '../InteractiveCard/InteractiveCard'
+import GradCountdown from '../GradCountdown/GradCountdown'
 import './About.css'
 
 const About = () => {
@@ -44,9 +45,10 @@ const About = () => {
                 </span>
               </h1>
               <p className="pronunciation">Pronounced "Ah-yaw-mee-day"</p>
+              <GradCountdown />
               <div className="about-description">
                 <p>
-                  I am a third year Computer Science and Mathematics student at{' '}
+                  I am a fourth year (senior, yippee! 🎓) Computer Science and Mathematics student at{' '}
                   <a 
                     href="https://htu.edu/" 
                     className="school-link"

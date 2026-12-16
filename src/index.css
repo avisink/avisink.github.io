@@ -311,3 +311,22 @@ section.visible > *:nth-child(4) { animation-delay: 0.4s; }
     font-size: 1.25rem;
   }
 }
+
+/* a little twinkle next to every section title */
+.section-title::after {
+  content: '✦';
+  font-size: 1.1rem;
+  color: var(--accent-color);
+  align-self: flex-start;
+  margin-left: -0.4rem;
+  animation: title-twinkle 2.6s ease-in-out infinite;
+}
+
+@keyframes title-twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(45deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-title::after { animation: none; }
+}

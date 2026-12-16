@@ -758,3 +758,77 @@
     padding: 1.5rem;
   }
 }
+
+/* ---------- whimsy layer ---------- */
+.project-emoji {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  font-size: 1.9rem;
+  border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%;
+  background: linear-gradient(135deg, rgba(158, 89, 222, 0.28), rgba(244, 143, 177, 0.2));
+  border: 1px solid rgba(158, 89, 222, 0.35);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.6s ease;
+}
+
+.project-card:hover .project-emoji {
+  transform: scale(1.12) rotate(-8deg);
+  border-radius: 58% 42% 55% 45% / 45% 55% 45% 55%;
+}
+
+.project-card:nth-child(3n + 1):hover { transform: translateY(-6px) rotate(-0.6deg); }
+.project-card:nth-child(3n + 2):hover { transform: translateY(-6px) rotate(0.5deg); }
+.project-card:nth-child(3n):hover { transform: translateY(-6px) rotate(-0.3deg); }
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0 0 0.9rem;
+  padding: 0;
+}
+
+.project-tags li {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  color: var(--primary-color);
+  background: rgba(135, 71, 194, 0.12);
+  border: 1px solid rgba(135, 71, 194, 0.28);
+}
+
+:root[data-theme="dark"] .project-tags li {
+  color: #d9b8ff;
+}
+
+.projects-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.25rem;
+}
+
+.projects-more-btn {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  border: 1.5px dashed var(--accent-color);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.projects-more-btn:hover {
+  transform: translateY(-2px) rotate(-1.5deg);
+  background: var(--gradient-primary);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 8px 22px rgba(135, 71, 194, 0.35);
+}
