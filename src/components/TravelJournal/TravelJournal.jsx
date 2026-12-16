@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { travels } from '../../data/travels'
+import { travels, TIMELINE_CITY_COUNT, STATES_VISITED } from '../../data/travels'
 import './TravelJournal.css'
 
 const byRank = (a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity)
@@ -39,14 +39,21 @@ const Postcard = ({ place, index }) => {
       </div>
       <div className="postcard-body">
         <div className="postcard-stamp" aria-hidden="true">
-          {place.flag}
+          {place.stamp}
         </div>
         <h4>
           {place.city} <span aria-hidden="true">{place.emoji}</span>
         </h4>
         <p className="postcard-where">
-          {place.country} · {place.when}
+          {place.state} · {place.when}
         </p>
+        {place.also?.length > 0 && (
+          <ul className="postcard-also" aria-label="Also visited on this trip">
+            {place.also.map((town) => (
+              <li key={town}>{town}</li>
+            ))}
+          </ul>
+        )}
         {place.note && <p className="postcard-note">“{place.note}”</p>}
         {typeof place.tiramisu === 'number' && (
           <p className="postcard-tira" aria-label={`Tiramisu rating ${place.tiramisu} out of 5`}>
@@ -89,10 +96,10 @@ const TravelJournal = ({ onClose }) => {
       >
         <header className="journal-head">
           <div>
-            <p className="journal-kicker">part of The Wanderer constellation 🥾</p>
+            <p className="journal-kicker">part of The Wanderer constellation 🥾 · US edition 🇺🇸</p>
             <h3 id="journal-title">✈️ my travel journal</h3>
             <p className="journal-sub">
-              {travels.length} cities so far
+              {travels.length} stops · {STATES_VISITED.length} states + D.C. · {TIMELINE_CITY_COUNT} cities on my map
               {ranked > 0 ? ` · ${ranked} ranked` : ' · rankings loading…'}
             </p>
           </div>
@@ -106,7 +113,7 @@ const TravelJournal = ({ onClose }) => {
             🏆 by ranking
           </button>
           <button type="button" className={sort === 'trip' ? 'on' : ''} onClick={() => setSort('trip')}>
-            🗺️ as listed
+            🗓️ most recent
           </button>
         </div>
 

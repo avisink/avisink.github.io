@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import TravelJournal from '../TravelJournal/TravelJournal'
-import { travels } from '../../data/travels'
+import { travels, TIMELINE_CITY_COUNT } from '../../data/travels'
 import './HobbiesGallery.css'
 
 const TIRAMISU_MAIL =
@@ -199,7 +199,7 @@ const StarCard = ({ star, docked, pos, onStep, onClose, onOpenJournal, hoverProp
           {star.id === 'travel' && (
             <button type="button" className="journal-open-btn" onClick={onOpenJournal}>
               ✈️ open my travel journal
-              <span>{travels.length} cities & counting</span>
+              <span>{TIMELINE_CITY_COUNT} cities & counting</span>
             </button>
           )}
         </>
