@@ -756,3 +756,144 @@
     display: none;
   }
 }
+
+/* ----- Traveling star: postcard stack + journal button ----- */
+.postcard-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(255, 214, 165, 0.35), transparent 40%),
+    linear-gradient(160deg, #6b3fa0, #2a1250);
+  overflow: hidden;
+}
+
+.mini-postcard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 66px;
+  padding: 4px;
+  border-radius: 4px;
+  background: #fff;
+  color: #3b1d52;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+.mini-postcard b { font-size: 1.5rem; line-height: 1; }
+.mini-postcard i { font-style: normal; font-family: 'Caveat', cursive; font-size: 0.95rem; }
+
+.mini-postcard-0 { transform: translate(-115%, -55%) rotate(-12deg); }
+.mini-postcard-1 { transform: translate(-50%, -45%) rotate(3deg); z-index: 1; }
+.mini-postcard-2 { transform: translate(15%, -60%) rotate(11deg); }
+
+.mini-plane {
+  position: absolute;
+  top: 12%;
+  left: -10%;
+  font-size: 1.3rem;
+  animation: mini-fly 4s ease-in-out infinite;
+}
+
+@keyframes mini-fly {
+  0% { transform: translate(0, 10px) rotate(8deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translate(280px, -10px) rotate(-4deg); opacity: 0; }
+}
+
+.journal-open-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  margin-top: 0.55rem;
+  padding: 0.55rem 0.8rem;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffd6a5, #f8bbd0);
+  color: #3a1a12;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.journal-open-btn span {
+  font-family: 'Caveat', cursive;
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.journal-open-btn:hover {
+  transform: translateY(-2px) rotate(-1deg);
+  box-shadow: 0 6px 18px rgba(255, 190, 120, 0.45);
+}
+
+.const-chip.journal-chip {
+  border-style: dashed;
+  border-color: var(--accent-color);
+}
+
+/* ----- Light mode: a twilight sky instead of midnight ----- */
+:root[data-theme="light"] .constellation-wrap {
+  --sky-top: #4a2382;
+  --sky-mid: #7b4bb8;
+  --sky-low: #b27bc9;
+}
+
+:root[data-theme="light"] .constellation-sky {
+  box-shadow: 0 20px 50px rgba(135, 71, 194, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(255, 214, 165, 0.35) 0%, transparent 32%),
+    radial-gradient(ellipse at 85% 95%, rgba(255, 183, 120, 0.45) 0%, transparent 45%),
+    radial-gradient(ellipse at 10% 95%, rgba(248, 187, 208, 0.5) 0%, transparent 45%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-low) 100%);
+}
+
+:root[data-theme="light"] .constellation-name {
+  color: rgba(255, 240, 255, 0.6);
+}
+
+:root[data-theme="light"] .constellation-lines line {
+  stroke: rgba(255, 240, 255, 0.35);
+}
+
+:root[data-theme="light"] .big-hill {
+  background:
+    radial-gradient(ellipse at 20% 100%, #5e2f8f 0 60%, transparent 61%),
+    radial-gradient(ellipse at 75% 110%, #6d3a9e 0 65%, transparent 66%);
+}
+
+:root[data-theme="light"] .star-card {
+  background: rgba(255, 250, 255, 0.97);
+  color: #3b1d52;
+  border-color: rgba(135, 71, 194, 0.3);
+  box-shadow: 0 18px 40px rgba(74, 35, 130, 0.35);
+}
+
+:root[data-theme="light"] .star-card-sub { color: #7a4a9a; }
+:root[data-theme="light"] .star-card-sub strong { color: #4a2382; }
+:root[data-theme="light"] .star-card-nav { color: #7a4a9a; }
+
+:root[data-theme="light"] .star-card-nav button {
+  background: rgba(135, 71, 194, 0.1);
+  border-color: rgba(135, 71, 194, 0.3);
+  color: #4a2382;
+}
+
+:root[data-theme="light"] .wanted-title { color: #3b1d52; }
+:root[data-theme="light"] .wanted-body { color: #4d2a6e; }
+:root[data-theme="light"] .wanted-body strong { color: #c2410c; }
+:root[data-theme="light"] .wanted-stamp { color: #c2410c; border-color: #f59e6b; }
+:root[data-theme="light"] .wanted-reward { color: #be185d; }
+:root[data-theme="light"] .tira-plate { background: #e8dbf0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mini-plane { animation: none; display: none; }
+}

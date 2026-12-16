@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import TravelJournal from '../TravelJournal/TravelJournal'
+import { travels } from '../../data/travels'
 import './HobbiesGallery.css'
 
 const TIRAMISU_MAIL =
@@ -50,6 +52,7 @@ const STARS = [
   { id: 'walks', text: 'Taking Walks', emoji: '🚶‍♀️', c: 'wanderer', d: [19, 52], m: [28, 33] },
   { id: 'stargazing', text: 'Stargazing', emoji: '🔭', c: 'wanderer', d: [8, 72], m: [11, 45] },
   { id: 'photo', text: 'Photography', emoji: '📸', c: 'wanderer', d: [28, 68], m: [35, 47] },
+  { id: 'travel', text: 'Traveling', emoji: '✈️', c: 'wanderer', d: [25, 85], m: [45, 59] },
   { id: 'matcha', text: 'Matcha & Boba Adventures', emoji: '🧋', c: 'teacup', d: [33, 30], m: [64, 20] },
   { id: 'cafes', text: 'Exploring Cafes', emoji: '☕', c: 'teacup', d: [43, 44], m: [86, 15] },
   { id: 'reading', text: 'Reading', emoji: '📚', c: 'teacup', d: [37, 56], m: [80, 31] },
@@ -66,7 +69,7 @@ const STARS = [
 ]
 
 const CONSTELLATIONS = [
-  { id: 'wanderer', name: 'The Wanderer', emoji: '🥾', d: [14, 86], m: [6, 56], lines: [['hiking', 'walks'], ['walks', 'stargazing'], ['walks', 'photo']] },
+  { id: 'wanderer', name: 'The Wanderer', emoji: '🥾', d: [12, 88], m: [6, 56], lines: [['hiking', 'walks'], ['walks', 'stargazing'], ['walks', 'photo'], ['photo', 'travel']] },
   { id: 'teacup', name: 'The Teacup', emoji: '🍵', d: [23, 24], m: [68, 37], lines: [['matcha', 'cafes'], ['cafes', 'reading'], ['reading', 'matcha']] },
   { id: 'micdrop', name: 'The Mic Drop', emoji: '🎤', d: [70, 13], m: [57, 52], lines: [['concerts', 'karaoke'], ['karaoke', 'arcade'], ['arcade', 'concerts']] },
   { id: 'glowup', name: 'The Glow-Up', emoji: '💅', d: [87, 78], m: [6, 94], lines: [['embroidery', 'jewelry'], ['embroidery', 'perfume'], ['perfume', 'skincare'], ['skincare', 'embroidery']] },
@@ -131,7 +134,20 @@ const TiramisuSlice = () => (
   </div>
 )
 
-const StarCard = ({ star, docked, pos, onStep, onClose, hoverProps }) => {
+// A little stack of postcards, used as the "GIF" for the Traveling star
+const PostcardStack = () => (
+  <div className="postcard-stack" aria-hidden="true">
+    {travels.slice(0, 3).map((t, i) => (
+      <span key={t.city} className={`mini-postcard mini-postcard-${i}`}>
+        <b>{t.emoji}</b>
+        <i>{t.city}</i>
+      </span>
+    ))}
+    <span className="mini-plane">✈️</span>
+  </div>
+)
+
+const StarCard = ({ star, docked, pos, onStep, onClose, onOpenJournal, hoverProps }) => {
   const constellation = star.c && constById[star.c]
   const index = STARS.indexOf(star)
   const flipX = pos[0] > 58
@@ -168,6 +184,8 @@ const StarCard = ({ star, docked, pos, onStep, onClose, hoverProps }) => {
           <div className="star-card-media">
             {star.id === 'stargazing' ? (
               <NightSky />
+            ) : star.id === 'travel' ? (
+              <PostcardStack />
             ) : (
               <img src={GIFS[star.text]} alt={star.text} loading="lazy" />
             )}
@@ -178,6 +196,12 @@ const StarCard = ({ star, docked, pos, onStep, onClose, hoverProps }) => {
           <p className="star-card-sub">
             a star in <strong>{constellation.name}</strong> {constellation.emoji}
           </p>
+          {star.id === 'travel' && (
+            <button type="button" className="journal-open-btn" onClick={onOpenJournal}>
+              ✈️ open my travel journal
+              <span>{travels.length} cities & counting</span>
+            </button>
+          )}
         </>
       )}
       <div className="star-card-nav">
@@ -209,6 +233,7 @@ const HobbiesGallery = () => {
 
   const [pinned, setPinned] = useState(docked ? 'tiramisu' : null)
   const [hovered, setHovered] = useState(null)
+  const [journalOpen, setJournalOpen] = useState(false)
   const leaveTimer = useRef(null)
 
   useEffect(() => {
@@ -346,13 +371,13 @@ const HobbiesGallery = () => {
         })}
 
         {active && !docked && (
-          <StarCard star={active} docked={false} pos={pos(active)} onStep={step} onClose={close} hoverProps={hoverProps} />
+          <StarCard star={active} docked={false} pos={pos(active)} onStep={step} onClose={close} onOpenJournal={() => setJournalOpen(true)} hoverProps={hoverProps} />
         )}
       </div>
 
       {active && docked && (
         <div aria-live="polite">
-          <StarCard star={active} docked pos={pos(active)} onStep={step} onClose={close} hoverProps={{}} />
+          <StarCard star={active} docked pos={pos(active)} onStep={step} onClose={close} onOpenJournal={() => setJournalOpen(true)} hoverProps={{}} />
         </div>
       )}
 
@@ -381,7 +406,12 @@ const HobbiesGallery = () => {
             {c.emoji} {c.name}
           </button>
         ))}
+        <button type="button" className="const-chip journal-chip" onClick={() => setJournalOpen(true)}>
+          ✈️ travel journal
+        </button>
       </div>
+
+      {journalOpen && <TravelJournal onClose={() => setJournalOpen(false)} />}
     </div>
   )
 }

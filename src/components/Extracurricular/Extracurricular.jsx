@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { FaUsers, FaCalculator, FaCode, FaLaptopCode, FaGavel, FaBook, FaMicrophone, FaGraduationCap, FaVideo } from 'react-icons/fa'
 import HobbiesGallery from '../HobbiesGallery/HobbiesGallery'
 import './Extracurricular.css'
 
@@ -53,109 +52,121 @@ const Extracurricular = () => {
   const organizations = [
     {
       name: 'SBT SPEAK Series',
+      emoji: '🎙️',
       roles: [
         {
           title: 'Speaker',
           period: '2025',
           description: 'Spoke at the Inaugural SBT SPEAK series about "Computer Vision: How do Machines See?" - a foundational presentation exploring how machines interpret the world, from self-driving cars to medical diagnostics.',
-          icon: <FaMicrophone />,
+          icon: '🎤',
           link: 'https://youtu.be/-R655k2DFoo?si=dLRZRHAtlDRheCAJ'
         }
       ]
     },
     {
       name: 'W.E.B. Du Bois Honors Program, HTU',
+      emoji: '📜',
       roles: [
         {
           title: 'Honors Scholar',
           period: 'Current',
           description: 'Member of the W.E.B. Du Bois Honors Program and its Honors Mentorship Program.',
-          icon: <FaGraduationCap />
+          icon: '🎓'
         },
         {
           title: '"Tenacity Tape" - Reginald F. Lewis Cinematic Challenge',
           period: '2026',
           description: 'Made a mini-documentary on "Why Should White Guys Have All the Fun?", the biography of Reginald F. Lewis. It goes through the book chapter by chapter and connects his blueprint for success to W.E.B. Du Bois\'s "Talented Tenth" and to my own academic and career goals.',
-          icon: <FaVideo />,
+          icon: '🎬',
           link: '/watch',
-          linkLabel: 'Watch Video →'
+          linkLabel: 'Watch Video'
         }
       ]
     },
     {
       name: 'Collegiate 100, HT Chapter',
+      emoji: '💯',
       roles: [
         {
           title: 'President',
           period: 'Current',
           description: "Oversee the chapter's operations, lead initiatives, and represent the organization at campus and community events.",
-          icon: <FaUsers />
+          icon: '👑'
         },
         {
           title: 'Treasurer',
           period: 'Previous',
           description: 'Managed budgets and finances for the organization, supporting various initiatives.',
-          icon: <FaCalculator />
+          icon: '💰'
         }
       ]
     },
     {
       name: 'Women in Tech, HT Chapter',
+      emoji: '👩🏾‍💻',
       roles: [
         {
           title: 'President',
           period: 'Current',
           description: 'Lead initiatives to empower and support women pursuing careers in technology.',
-          icon: <FaUsers />
+          icon: '👑'
         }
       ]
     },
     {
       name: 'Math & Data Science Club (NSDC)',
+      emoji: '➗',
       roles: [
         {
           title: 'President',
           period: 'Current',
           description: 'Lead efforts to engage students, provide personal and professional growth opportunities, and demystify the challenges of STEM through workshops, mentoring, and hands-on projects.',
-          icon: <FaCode />
+          icon: '📐'
         }
       ]
     },
     {
       name: 'National Society of Black Engineers (NSBE)',
+      emoji: '⚙️',
       roles: [
         {
           title: 'Parliamentarian',
           period: 'Current',
           description: 'Ensure meetings follow proper parliamentary procedure and support chapter activities.',
-          icon: <FaGavel />
+          icon: '⚖️'
         }
       ]
     },
     {
       name: 'Campus Technology & Library Learning Resources Committee',
+      emoji: '📚',
       roles: [
         {
           title: 'SGA Appointed Student Member',
           period: 'Current',
           description: 'Help improve library resources based on student input.',
-          icon: <FaBook />
+          icon: '📖'
         }
       ]
     },
     {
       name: 'Apple Coding Club, HTU',
+      emoji: '🍎',
       roles: [
         {
           title: 'Member',
           period: 'Current',
           description: "Collaborating on building Swift-based applications, focusing on Apple's technology and software.",
-          icon: <FaLaptopCode />
+          icon: '💻'
         }
       ]
     }
   ]
 
+
+  const presidencies = organizations.filter((org) =>
+    org.roles.some((role) => role.title === 'President' && role.period === 'Current')
+  ).length
 
   return (
     <section id="extracurricular" className="extracurricular-section" ref={sectionRef}>
@@ -166,59 +177,62 @@ const Extracurricular = () => {
         </h2>
         
         {/* Category Tabs */}
-        <div className="extracurricular-tabs">
+        <div className="extracurricular-tabs" role="tablist">
           <button
+            role="tab"
+            aria-selected={activeCategory === 'school'}
             className={`extracurricular-tab ${activeCategory === 'school' ? 'active' : ''}`}
             onClick={() => setActiveCategory('school')}
           >
-            School Activities
+            🏫 School Activities
           </button>
           <button
+            role="tab"
+            aria-selected={activeCategory === 'hobbies'}
             className={`extracurricular-tab ${activeCategory === 'hobbies' ? 'active' : ''}`}
             onClick={() => setActiveCategory('hobbies')}
           >
-            Hobbies & Interests
+            🌌 Hobbies & Interests
           </button>
         </div>
 
         {/* School Extracurriculars */}
         {activeCategory === 'school' && (
-          <div className="organizations-container">
-            {organizations.map((org, orgIndex) => (
-              <div key={orgIndex} className="organization-card">
-                <h3 className="organization-name">{org.name}</h3>
-                <div className="roles-timeline">
-                  {org.roles.map((role, roleIndex) => (
-                    <div 
-                      key={roleIndex} 
-                      className={`role-item ${role.period === 'Current' ? 'current' : 'previous'}`}
-                    >
-                      <div className="role-header">
-                        <div className="role-icon">{role.icon}</div>
-                        <div className="role-info">
-                          <h4 className="role-title">{role.title}</h4>
-                          <span className={`role-period ${role.period === 'Current' ? 'current-badge' : 'previous-badge'}`}>
-                            {role.period}
+          <>
+            <p className="clubs-intro">
+              currently president of {presidencies} orgs ✨ (plus a few other hats)
+            </p>
+            <div className="organizations-container">
+              {organizations.map((org, orgIndex) => (
+                <article key={org.name} className="club-card" style={{ '--o': orgIndex }}>
+                  <span className="club-tape" aria-hidden="true" />
+                  <header className="club-head">
+                    <span className="club-sticker" aria-hidden="true">{org.emoji}</span>
+                    <h3 className="club-name">{org.name}</h3>
+                  </header>
+                  <ul className="club-roles">
+                    {org.roles.map((role) => (
+                      <li key={role.title} className={`club-role ${role.period === 'Current' ? 'is-now' : ''}`}>
+                        <div className="club-role-head">
+                          <span className="club-role-icon" aria-hidden="true">{role.icon}</span>
+                          <h4 className="club-role-title">{role.title}</h4>
+                          <span className={`club-badge ${role.period === 'Current' ? 'now' : role.period === 'Previous' ? 'past' : 'year'}`}>
+                            {role.period === 'Current' ? 'now ✨' : role.period === 'Previous' ? 'past era' : role.period}
                           </span>
                         </div>
-                      </div>
-                      <p className="role-description">{role.description}</p>
-                      {role.link && (
-                        <a
-                          href={role.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="role-link"
-                        >
-                          {role.linkLabel || 'Watch Presentation →'}
-                        </a>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+                        <p className="club-role-desc">{role.description}</p>
+                        {role.link && (
+                          <a href={role.link} target="_blank" rel="noopener noreferrer" className="club-link">
+                            ▶ {role.linkLabel || 'Watch Presentation'}
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </>
         )}
 
         {/* Hobbies Gallery */}

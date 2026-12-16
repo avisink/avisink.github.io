@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import { FaTrophy, FaAward, FaMedal, FaStar, FaApple, FaLaptopCode } from 'react-icons/fa'
 import CertPeek from '../CertPeek/CertPeek'
 import './Awards.css'
 
@@ -41,7 +40,7 @@ const Awards = () => {
       issuer: 'Huston-Tillotson University',
       year: ['2026-2027'],
       level: 'Academic Year',
-      icon: <FaLaptopCode />,
+      icon: '💻',
       sortYear: 2027,
       scans: [scan('top-ranking-cs-2026-2027')]
     },
@@ -50,7 +49,7 @@ const Awards = () => {
       issuer: 'HT School of Business & Technology · with Joy Itodo (Core Campus Solutions)',
       year: ['2026'],
       level: 'Competition',
-      icon: <FaTrophy />,
+      icon: '🏆',
       sortYear: 2026,
       scans: [scan('bsa-pitch-1st-place')]
     },
@@ -59,7 +58,7 @@ const Awards = () => {
       issuer: ' International Conference on Science, Technology, Engineering, Mathematics, and Education 2025 (2025)',
       year: ['2025'],
       level: 'Competition',
-      icon: <FaAward />,
+      icon: '🎤',
       sortYear: 2025
     },
     {
@@ -67,7 +66,7 @@ const Awards = () => {
       issuer: 'Huston-Tillotson University',
       year: ['2025'],
       level: 'Competition',
-      icon: <FaApple />,
+      icon: '🍎',
       sortYear: 2025
     },
     {
@@ -75,7 +74,7 @@ const Awards = () => {
       issuer: 'Huston-Tillotson University',
       year: ['2023-2024', '2024-2025'],
       level: 'Academic Year',
-      icon: <FaStar />,
+      icon: '⭐',
       sortYear: 2025,
       scans: [scan('deans-list-2024-2025', '2024-2025'), scan('deans-list-2023-2024', '2023-2024')]
     },
@@ -84,7 +83,7 @@ const Awards = () => {
       issuer: 'Huston-Tillotson University',
       year: ['2023-2024', '2024-2025'],
       level: 'Academic Year',
-      icon: <FaMedal />,
+      icon: '🏅',
       sortYear: 2025
     },
     {
@@ -92,7 +91,7 @@ const Awards = () => {
       issuer: 'Huston-Tillotson University',
       year: ['2023'],
       level: 'College',
-      icon: <FaAward />,
+      icon: '📜',
       sortYear: 2023
     },
     {
@@ -100,7 +99,7 @@ const Awards = () => {
       issuer: 'Preston-International School',
       year: ['2021'],
       level: 'High School',
-      icon: <FaTrophy />,
+      icon: '🌟',
       sortYear: 2021
     }
   ].sort((a, b) => b.sortYear - a.sortYear)
@@ -112,12 +111,19 @@ const Awards = () => {
           <span className="title-number">06.</span>
           <span className="title-text">Awards</span>
         </h2>
+        <p className="awards-intro">the fridge door of achievements 🧲 hover the shiny ones to peek at the certificate</p>
         <div className="awards-grid">
           {awards.map((award) => (
             <CertPeek key={award.title} title={award.title} scans={award.scans}>
               {(open) => (
                 <div className="award-card">
-                  <div className="award-icon">{award.icon}</div>
+                  <div className="rosette" aria-hidden="true">
+                    <span className="rosette-tail rosette-tail-l" />
+                    <span className="rosette-tail rosette-tail-r" />
+                    <span className="rosette-disc">
+                      <span className="rosette-emoji">{award.icon}</span>
+                    </span>
+                  </div>
                   <h3 className="award-title">{award.title}</h3>
                   <p className="award-issuer">{award.issuer}</p>
                   <div className="award-meta">

@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import { FaBriefcase } from 'react-icons/fa'
 import './Experience.css'
 
 const Experience = () => {
@@ -30,7 +29,21 @@ const Experience = () => {
 
   const experiences = [
     {
+      title: 'AI Studio Fellow',
+      company: 'Break Through Tech × Flow',
+      period: 'September 2026 – December 2026',
+      location: 'Remote',
+      emoji: '🧠',
+      description: [
+        'Built a responsible-AI prototype with Flow that helps newcomers to Miami compare neighborhoods, combining a grounded recommender, an MCP server and an LLM agent',
+        'Built the evaluation harness (Precision@3/5, cosine similarity, budget-filter pass rate) and the Census ACS data pulls',
+        'Created an NLP theme extractor that powers the crowd_themes MCP tool'
+      ],
+      highlight: 'Break Through Tech AI Studio'
+    },
+    {
       title: 'Python Instructor',
+      emoji: '🐍',
       company: 'Huston-Tillotson University',
       period: 'October 2025 – November 2025',
       location: 'Austin, TX',
@@ -42,6 +55,7 @@ const Experience = () => {
     },
     {
       title: 'Intern',
+      emoji: '💼',
       company: 'Salesforce',
       period: 'June 2025 – August 2025',
       location: 'San Francisco, CA',
@@ -54,6 +68,7 @@ const Experience = () => {
     },
     {
       title: 'Student Academic Success & Peer Learning Coach',
+      emoji: '📚',
       company: 'Huston-Tillotson University',
       period: 'January 2024 – August 2025',
       location: 'Austin, TX',
@@ -66,6 +81,7 @@ const Experience = () => {
     },
     {
       title: 'Computer Vision Developer',
+      emoji: '🤖',
       company: 'Primeberry Team (ASABE Competition)',
       period: 'January 2024 – June 2024',
       location: 'Anaheim, CA',
@@ -78,6 +94,7 @@ const Experience = () => {
     },
     {
       title: 'Volunteer Data Clerk',
+      emoji: '🗂️',
       company: 'ACETS Nigeria',
       period: 'April 2022 – August 2022',
       location: 'Jos, Plateau, Nigeria',
@@ -96,29 +113,30 @@ const Experience = () => {
           <span className="title-number">03.</span>
           <span className="title-text">Experience</span>
         </h2>
-        <div className="experience-timeline">
+        <p className="quest-intro">the side-quest log so far 🗺️ (newest first)</p>
+        <ol className="quest-trail">
           {experiences.map((exp, index) => (
-            <div key={index} className="experience-item">
-              <div className="experience-icon">
-                <FaBriefcase />
-              </div>
-              <div className="experience-content">
-                <h3 className="experience-title">{exp.title}</h3>
-                <p className="experience-company">{exp.company}</p>
-                <p className="experience-meta">
-                  <span className="highlight">{exp.highlight || exp.period}</span>
-                  {exp.highlight && <span className="period"> • {exp.period}</span>}
-                  <span className="location"> • {exp.location}</span>
-                </p>
-                <ul className="experience-description">
-                  {exp.description.map((item, i) => (
-                    <li key={i}>{item}</li>
+            <li key={exp.title + exp.company} className="quest-stop" style={{ '--q': index }}>
+              <span className="quest-pin" aria-hidden="true">
+                {exp.emoji}
+              </span>
+              <article className="quest-card">
+                <div className="quest-chips">
+                  <span className="quest-chip quest-when">🗓️ {exp.period}</span>
+                  <span className="quest-chip quest-where">📍 {exp.location}</span>
+                  {exp.highlight && <span className="quest-chip quest-badge">✨ {exp.highlight}</span>}
+                </div>
+                <h3 className="quest-title">{exp.title}</h3>
+                <p className="quest-company">@ {exp.company}</p>
+                <ul className="quest-list">
+                  {exp.description.map((item) => (
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
-              </div>
-            </div>
+              </article>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )
