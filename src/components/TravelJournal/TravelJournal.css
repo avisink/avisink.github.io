@@ -222,6 +222,16 @@
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
 }
 
+.postcard-rank.top {
+  background: linear-gradient(135deg, #ffe08a, #ffb877);
+  font-size: 0.9rem;
+  animation: crown-shine 2.4s ease-in-out infinite;
+}
+
+@keyframes crown-shine {
+  50% { box-shadow: 0 0 0 4px rgba(255, 214, 120, 0.45), 0 3px 8px rgba(0, 0, 0, 0.18); }
+}
+
 .postcard-rank.unranked {
   background: #fff;
   color: #6b3fa0;
@@ -335,5 +345,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .journal, .postcard, .postcard-placeholder span, .journal-backdrop { animation: none; }
+  .journal, .postcard, .postcard-placeholder span, .journal-backdrop, .postcard-rank.top { animation: none; }
 }

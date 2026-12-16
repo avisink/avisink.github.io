@@ -33,8 +33,8 @@ const Postcard = ({ place, index }) => {
             <small>photos coming soon</small>
           </div>
         )}
-        <span className={`postcard-rank ${place.rank ? '' : 'unranked'}`}>
-          {place.rank ? `#${place.rank}` : 'rank TBD 👀'}
+        <span className={`postcard-rank ${place.rank ? '' : 'unranked'} ${place.rank === 1 ? 'top' : ''}`}>
+          {place.rank === 1 ? '👑 #1 fave' : place.rank ? `#${place.rank}` : 'rank TBD 👀'}
         </span>
       </div>
       <div className="postcard-body">
