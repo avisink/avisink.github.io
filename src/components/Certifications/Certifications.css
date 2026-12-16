@@ -93,21 +93,32 @@
   text-decoration: none;
 }
 
-/* "more on LinkedIn" tile */
+/* "see all" tile */
 .cert-card-more {
   border-style: dashed;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.35rem;
   min-height: 150px;
-  text-decoration: none;
   color: var(--primary-color);
+  font: inherit;
   font-weight: 600;
+  cursor: pointer;
   position: relative;
 }
 
-.cert-card-more-icon {
-  font-size: 2rem;
+.cert-card-more-count {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.cert-card-more-chevron {
+  transition: transform 0.3s ease;
+}
+
+.cert-card-more.open .cert-card-more-chevron {
+  transform: rotate(180deg);
 }
 
 .cert-card-more-sparkle {
@@ -121,6 +132,85 @@
 .cert-card-more:hover .cert-card-more-sparkle {
   opacity: 1;
   transform: rotate(20deg) scale(1.2);
+}
+
+/* Expandable list of the rest */
+.cert-collection {
+  margin: 1.75rem auto 0;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem 1.5rem;
+  animation: cert-drawer 0.35s ease;
+}
+
+.cert-collection[hidden] {
+  display: none;
+}
+
+@keyframes cert-drawer {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+
+.cert-group-title {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.cert-chips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cert-chip {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.45rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+
+.cert-chip:hover {
+  border-color: var(--primary-color);
+  transform: translateX(3px);
+}
+
+.cert-chip-title {
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.cert-chip-meta {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.cert-collection-linkedin {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px dotted currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-collection {
+    animation: none;
+  }
 }
 
 @media (hover: none) {
