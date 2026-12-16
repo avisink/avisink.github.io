@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { travels } from '../../data/travels'
+import { travels, TIMELINE_CITY_COUNT, STATES_VISITED } from '../../data/travels'
 import './TravelJournal.css'
 
 const byRank = (a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity)
@@ -33,20 +33,29 @@ const Postcard = ({ place, index }) => {
             <small>photos coming soon</small>
           </div>
         )}
-        <span className={`postcard-rank ${place.rank ? '' : 'unranked'}`}>
-          {place.rank ? `#${place.rank}` : 'rank TBD 👀'}
-        </span>
+        {place.rank && (
+          <span className={`postcard-rank ${place.rank === 1 ? 'top' : ''}`}>
+            {place.rank === 1 ? '👑 #1 fave' : `#${place.rank}`}
+          </span>
+        )}
       </div>
       <div className="postcard-body">
         <div className="postcard-stamp" aria-hidden="true">
-          {place.flag}
+          {place.stamp}
         </div>
         <h4>
           {place.city} <span aria-hidden="true">{place.emoji}</span>
         </h4>
         <p className="postcard-where">
-          {place.country} · {place.when}
+          {place.state} · {place.when}
         </p>
+        {place.also?.length > 0 && (
+          <ul className="postcard-also" aria-label="Also visited on this trip">
+            {place.also.map((town) => (
+              <li key={town}>{town}</li>
+            ))}
+          </ul>
+        )}
         {place.note && <p className="postcard-note">“{place.note}”</p>}
         {typeof place.tiramisu === 'number' && (
           <p className="postcard-tira" aria-label={`Tiramisu rating ${place.tiramisu} out of 5`}>
@@ -58,6 +67,14 @@ const Postcard = ({ place, index }) => {
     </article>
   )
 }
+
+const NextStop = ({ index }) => (
+  <article className="postcard postcard-next" style={{ '--n': index }}>
+    <span aria-hidden="true">🧳</span>
+    <p>next stop?</p>
+    <small>send me somewhere with good tiramisu</small>
+  </article>
+)
 
 const TravelJournal = ({ onClose }) => {
   const [sort, setSort] = useState('rank')
@@ -75,8 +92,8 @@ const TravelJournal = ({ onClose }) => {
     }
   }, [onClose])
 
-  const places = sort === 'rank' ? [...travels].sort(byRank) : travels
-  const ranked = travels.filter((t) => t.rank).length
+  const topFive = travels.filter((t) => t.rank).sort(byRank)
+  const rest = travels.filter((t) => !t.rank)
 
   return createPortal(
     <div className="journal-backdrop" onClick={onClose}>
@@ -89,11 +106,10 @@ const TravelJournal = ({ onClose }) => {
       >
         <header className="journal-head">
           <div>
-            <p className="journal-kicker">part of The Wanderer constellation 🥾</p>
+            <p className="journal-kicker">part of The Wanderer constellation 🥾 · US edition 🇺🇸</p>
             <h3 id="journal-title">✈️ my travel journal</h3>
             <p className="journal-sub">
-              {travels.length} cities so far
-              {ranked > 0 ? ` · ${ranked} ranked` : ' · rankings loading…'}
+              {travels.length} stops · {STATES_VISITED.length} states + D.C. · {TIMELINE_CITY_COUNT} cities on my map
             </p>
           </div>
           <button ref={closeRef} type="button" className="journal-close" onClick={onClose} aria-label="Close travel journal">
@@ -103,23 +119,37 @@ const TravelJournal = ({ onClose }) => {
 
         <div className="journal-sort" role="group" aria-label="Sort cities">
           <button type="button" className={sort === 'rank' ? 'on' : ''} onClick={() => setSort('rank')}>
-            🏆 by ranking
+            🏆 top 5 first
           </button>
           <button type="button" className={sort === 'trip' ? 'on' : ''} onClick={() => setSort('trip')}>
-            🗺️ as listed
+            🗓️ most recent
           </button>
         </div>
 
-        <div className="journal-grid">
-          {places.map((place, i) => (
-            <Postcard key={place.city} place={place} index={i} />
-          ))}
-          <article className="postcard postcard-next" style={{ '--n': places.length }}>
-            <span aria-hidden="true">🧳</span>
-            <p>next stop?</p>
-            <small>send me somewhere with good tiramisu</small>
-          </article>
-        </div>
+        {sort === 'rank' ? (
+          <>
+            <h4 className="journal-group">🏆 my top 5</h4>
+            <div className="journal-grid">
+              {topFive.map((place, i) => (
+                <Postcard key={place.city} place={place} index={i} />
+              ))}
+            </div>
+            <h4 className="journal-group">✨ everywhere else (no ranking, they&apos;re all cute)</h4>
+            <div className="journal-grid">
+              {rest.map((place, i) => (
+                <Postcard key={place.city} place={place} index={i} />
+              ))}
+              <NextStop index={rest.length} />
+            </div>
+          </>
+        ) : (
+          <div className="journal-grid">
+            {travels.map((place, i) => (
+              <Postcard key={place.city} place={place} index={i} />
+            ))}
+            <NextStop index={travels.length} />
+          </div>
+        )}
       </div>
     </div>,
     document.body
