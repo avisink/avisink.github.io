@@ -5,11 +5,12 @@
 .awards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
-  margin-top: 2rem;
+  gap: 2.5rem 2rem;
+  margin-top: 2.5rem;
 }
 
 .award-card {
+  height: 100%;
   background: var(--bg-tertiary);
   border: 1px solid var(--border-color);
   border-radius: 16px;

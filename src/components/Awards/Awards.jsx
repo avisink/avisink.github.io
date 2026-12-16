@@ -1,6 +1,13 @@
 import { useEffect, useRef } from 'react'
-import { FaTrophy, FaAward, FaMedal, FaStar, FaApple } from 'react-icons/fa'
+import { FaTrophy, FaAward, FaMedal, FaStar, FaApple, FaLaptopCode } from 'react-icons/fa'
+import CertPeek from '../CertPeek/CertPeek'
 import './Awards.css'
+
+const scan = (name, label) => ({
+  src: `/certificates/${name}.webp`,
+  thumb: `/certificates/${name}-thumb.webp`,
+  label
+})
 
 const Awards = () => {
   const sectionRef = useRef(null)
@@ -30,6 +37,24 @@ const Awards = () => {
 
   const awards = [
     {
+      title: 'Top Ranking in Computer Science',
+      issuer: 'Huston-Tillotson University',
+      year: ['2026-2027'],
+      level: 'Academic Year',
+      icon: <FaLaptopCode />,
+      sortYear: 2027,
+      scans: [scan('top-ranking-cs-2026-2027')]
+    },
+    {
+      title: '1st Place, BSA: The Pitch',
+      issuer: 'HT School of Business & Technology · with Joy Itodo (Core Campus Solutions)',
+      year: ['2026'],
+      level: 'Competition',
+      icon: <FaTrophy />,
+      sortYear: 2026,
+      scans: [scan('bsa-pitch-1st-place')]
+    },
+    {
       title: 'Best Presenter from Huston-Tillotson University',
       issuer: ' International Conference on Science, Technology, Engineering, Mathematics, and Education 2025 (2025)',
       year: ['2025'],
@@ -51,7 +76,8 @@ const Awards = () => {
       year: ['2023-2024', '2024-2025'],
       level: 'Academic Year',
       icon: <FaStar />,
-      sortYear: 2025
+      sortYear: 2025,
+      scans: [scan('deans-list-2024-2025', '2024-2025'), scan('deans-list-2023-2024', '2023-2024')]
     },
     {
       title: 'Honor Roll',
@@ -87,24 +113,29 @@ const Awards = () => {
           <span className="title-text">Awards</span>
         </h2>
         <div className="awards-grid">
-          {awards.map((award, index) => (
-            <div key={index} className="award-card">
-              <div className="award-icon">{award.icon}</div>
-              <h3 className="award-title">{award.title}</h3>
-              <p className="award-issuer">{award.issuer}</p>
-              <div className="award-meta">
-                <div className="award-years">
-                  {Array.isArray(award.year) ? (
-                    award.year.map((year, yearIndex) => (
-                      <span key={yearIndex} className="award-year">{year}</span>
-                    ))
-                  ) : (
-                    <span className="award-year">{award.year}</span>
+          {awards.map((award) => (
+            <CertPeek key={award.title} title={award.title} scans={award.scans}>
+              {(open) => (
+                <div className="award-card">
+                  <div className="award-icon">{award.icon}</div>
+                  <h3 className="award-title">{award.title}</h3>
+                  <p className="award-issuer">{award.issuer}</p>
+                  <div className="award-meta">
+                    <div className="award-years">
+                      {award.year.map((year) => (
+                        <span key={year} className="award-year">{year}</span>
+                      ))}
+                    </div>
+                    <span className="award-level">{award.level}</span>
+                  </div>
+                  {award.scans && (
+                    <button className="cert-peek-view" onClick={() => open(0)}>
+                      {award.scans.length > 1 ? 'view certificates' : 'view certificate'}
+                    </button>
                   )}
                 </div>
-                <span className="award-level">{award.level}</span>
-              </div>
-            </div>
+              )}
+            </CertPeek>
           ))}
         </div>
       </div>
