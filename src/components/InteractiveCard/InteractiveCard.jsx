@@ -300,7 +300,7 @@ export default function InteractiveCard({ imageUrl = '/Futureforce Day Goated He
                 </div>
                 
                 <div className="interactive-card-subtitle">
-                  Junior @ Huston-Tillotson University
+                  Senior @ Huston-Tillotson University · Class of 2027
                 </div>
 
                 <p className="interactive-card-hint">

@@ -1,207 +1,758 @@
-.hobbies-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
-  margin-top: 2rem;
-  padding: 1rem 0;
-}
-
-.hobby-card {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  border-radius: 20px;
-  overflow: hidden;
-  cursor: pointer;
-  animation: fadeInUp 0.6s ease-out both;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hobby-card:hover {
-  transform: translateY(-10px) scale(1.02);
-}
-
-.hobby-card-inner {
-  position: relative;
+/* ===== Hobbies: a constellation map ===== */
+.constellation-wrap {
+  --sky-top: #2a1250;
+  --sky-mid: #160a2c;
+  --sky-low: #0a0418;
+  --star: #fff6fd;
+  --star-glow: rgba(224, 170, 255, 0.85);
+  --north: #ffd6a5;
+  --north-glow: rgba(255, 190, 120, 0.9);
   width: 100%;
-  height: 100%;
-  background: var(--bg-tertiary);
-  border: 2px solid var(--border-color);
-  border-radius: 20px;
-  overflow: hidden;
-  transition: all 0.3s ease;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
-.hobby-card:hover .hobby-card-inner {
-  border-color: var(--primary-color);
-  box-shadow: 
-    0 20px 40px rgba(135, 71, 194, 0.3),
-    0 0 0 1px rgba(135, 71, 194, 0.1);
-}
-
-.hobby-gif-container {
-  position: relative;
-  width: 100%;
-  height: 70%;
-  overflow: hidden;
-}
-
-.hobby-gif {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.hobby-card:hover .hobby-gif {
-  transform: scale(1.1);
-}
-
-.hobby-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    transparent 30%,
-    rgba(0, 0, 0, 0.2) 50%,
-    rgba(0, 0, 0, 0.6) 70%,
-    rgba(0, 0, 0, 0.85) 100%
-  );
-  pointer-events: none;
-}
-
-.hobby-placeholder {
-  width: 100%;
-  height: 70%;
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hobby-emoji-large {
-  font-size: 4rem;
-  opacity: 0.8;
-}
-
-.hobby-caption {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 1.5rem;
-  background: linear-gradient(
-    to top,
-    rgba(28, 15, 36, 0.98) 0%,
-    rgba(28, 15, 36, 0.95) 30%,
-    rgba(28, 15, 36, 0.9) 60%,
-    rgba(28, 15, 36, 0.7) 80%,
-    transparent 100%
-  );
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  z-index: 2;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
-
-:root[data-theme="light"] .hobby-caption {
-  background: linear-gradient(
-    to top,
-    rgba(246, 241, 249, 0.98) 0%,
-    rgba(246, 241, 249, 0.95) 30%,
-    rgba(246, 241, 249, 0.9) 60%,
-    rgba(246, 241, 249, 0.7) 80%,
-    transparent 100%
-  );
-}
-
-.hobby-emoji {
-  font-size: 1.5rem;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
-}
-
-.hobby-title {
-  font-size: 1.25rem;
-  font-weight: 600;
+.constellation-intro {
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
   color: var(--text-primary);
-  margin: 0;
-  font-family: 'Inter', sans-serif;
-  text-shadow: 
-    0 2px 4px rgba(0, 0, 0, 0.5),
-    0 1px 2px rgba(0, 0, 0, 0.3);
+  margin-bottom: 1rem;
   line-height: 1.3;
-  word-wrap: break-word;
 }
 
-.hobbies-gallery-loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 400px;
-  gap: 1.5rem;
+.constellation-hint {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
   color: var(--text-secondary);
 }
 
-.loading-spinner {
-  width: 50px;
-  height: 50px;
-  border: 4px solid var(--border-color);
-  border-top-color: var(--primary-color);
+.constellation-sky {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 440px;
+  border-radius: 28px;
+  overflow: visible;
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(255, 196, 140, 0.18) 0%, transparent 30%),
+    radial-gradient(ellipse at 80% 10%, rgba(158, 89, 222, 0.35) 0%, transparent 45%),
+    radial-gradient(ellipse at 15% 90%, rgba(236, 64, 122, 0.12) 0%, transparent 40%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-low) 100%);
+  box-shadow: 0 20px 60px rgba(40, 10, 80, 0.45), inset 0 0 0 1px rgba(224, 170, 255, 0.18);
+}
+
+.constellation-sky.is-narrow {
+  aspect-ratio: 3 / 4.2;
+  min-height: 0;
+  border-radius: 22px;
+}
+
+/* the sky's own decorations are clipped; stars and cards can spill out */
+.sky-dust,
+.big-hill,
+.big-shooting,
+.big-moon {
+  pointer-events: none;
+}
+
+.sky-dust {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.sky-dust span {
+  position: absolute;
   border-radius: 50%;
-  animation: spin 1s linear infinite;
+  background: #fff;
+  opacity: 0.5;
+  animation: dust-twinkle 4s ease-in-out infinite;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+@keyframes dust-twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.8; }
 }
 
-.hobbies-gallery-loading p {
+.big-moon {
+  position: absolute;
+  top: 6%;
+  right: 4%;
+  font-size: 2.2rem;
+  filter: drop-shadow(0 0 14px rgba(255, 236, 161, 0.75));
+  animation: moon-bob 6s ease-in-out infinite;
+}
+
+@keyframes moon-bob {
+  50% { transform: translateY(-6px) rotate(-6deg); }
+}
+
+.big-shooting {
+  position: absolute;
+  top: 10%;
+  left: 8%;
+  width: 90px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #fff);
+  opacity: 0;
+  animation: big-shoot 9s ease-in infinite 2s;
+}
+
+@keyframes big-shoot {
+  0% { transform: translate(0, 0) rotate(16deg); opacity: 0; }
+  3% { opacity: 1; }
+  12% { transform: translate(320px, 92px) rotate(16deg); opacity: 0; }
+  100% { transform: translate(320px, 92px) rotate(16deg); opacity: 0; }
+}
+
+.big-hill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 9%;
+  border-radius: 0 0 28px 28px;
+  background:
+    radial-gradient(ellipse at 20% 100%, #1d0d36 0 60%, transparent 61%),
+    radial-gradient(ellipse at 75% 110%, #170a2b 0 65%, transparent 66%);
+}
+
+.is-narrow .big-hill { border-radius: 0 0 22px 22px; }
+
+.is-narrow .big-moon {
+  right: auto;
+  left: 5%;
+  top: 3%;
+  font-size: 1.6rem;
+}
+
+/* lines */
+.constellation-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.constellation-lines line {
+  stroke: rgba(224, 170, 255, 0.22);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 5;
+  transition: stroke 0.35s ease, stroke-width 0.35s ease, opacity 0.35s ease;
+}
+
+.constellation-lines line.lit {
+  stroke: rgba(240, 210, 255, 0.95);
+  stroke-width: 2;
+  stroke-dasharray: none;
+  filter: drop-shadow(0 0 4px rgba(224, 170, 255, 0.9));
+}
+
+.constellation-lines line.north-ray {
+  stroke: rgba(255, 214, 165, 0);
+  stroke-dasharray: 2 6;
+}
+
+.constellation-lines line.north-ray.lit {
+  stroke: rgba(255, 214, 165, 0.75);
+  stroke-width: 1.4;
+  stroke-dasharray: 2 6;
+  animation: ray-flow 1.2s linear infinite;
+}
+
+@keyframes ray-flow {
+  to { stroke-dashoffset: -16; }
+}
+
+/* constellation names */
+.constellation-name {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: 'Caveat', cursive;
+  font-size: 1.15rem;
+  white-space: nowrap;
+  color: rgba(224, 190, 255, 0.4);
+  pointer-events: none;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.constellation-name.lit {
+  color: #fbe9ff;
+  text-shadow: 0 0 10px rgba(224, 170, 255, 0.9);
+}
+
+.is-narrow .constellation-name {
+  font-size: 0.95rem;
+  transform: translate(0, -50%);
+}
+
+.north-caption {
+  position: absolute;
+  transform: translate(-50%, 26px);
+  font-family: 'Caveat', cursive;
+  font-size: 1.15rem;
+  color: var(--north);
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 0 8px rgba(255, 190, 120, 0.6);
+}
+
+.is-narrow .north-caption {
+  font-size: 0.95rem;
+  transform: translate(-50%, 22px);
+}
+
+/* stars */
+.star {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.star:focus-visible {
+  outline: 2px dashed #fbe9ff;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.star-core {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--star);
+  box-shadow: 0 0 6px 2px var(--star-glow), 0 0 18px 4px rgba(158, 89, 222, 0.45);
+  animation: star-twinkle 3s ease-in-out infinite;
+  animation-delay: var(--tw, 0s);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.75; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.star:hover .star-core,
+.star.in-const .star-core {
+  transform: scale(1.5);
+  animation-play-state: paused;
+}
+
+.star.active .star-core {
+  transform: scale(1.9);
+  animation-play-state: paused;
+  box-shadow: 0 0 8px 3px #fff, 0 0 26px 8px var(--star-glow);
+}
+
+.star-emoji {
+  position: absolute;
+  left: 70%;
+  top: -2px;
+  font-size: 0.85rem;
+  opacity: 0.55;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.star-emoji.left {
+  left: auto;
+  right: 70%;
+}
+
+.star:hover .star-emoji,
+.star.in-const .star-emoji,
+.star.active .star-emoji {
+  opacity: 1;
+  transform: scale(1.25) rotate(-8deg);
+}
+
+.star-label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #fbe9ff;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(10, 4, 24, 0.9);
+  pointer-events: none;
+}
+
+.star-label.above {
+  top: auto;
+  bottom: 100%;
+}
+
+/* the North Star: tiramisu */
+.star-north {
+  width: 56px;
+  height: 56px;
+}
+
+.star-north .star-core {
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  background: radial-gradient(circle, #fff 0 18%, var(--north) 45%, transparent 72%);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  box-shadow: none;
+  filter: drop-shadow(0 0 8px var(--north-glow));
+  transform: scale(1.6);
+  animation: north-pulse 2.4s ease-in-out infinite;
+}
+
+.star-north::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 165, 0.55), transparent 70%);
+  animation: north-halo 2.4s ease-in-out infinite;
+}
+
+@keyframes north-pulse {
+  0%, 100% { transform: scale(1.6) rotate(0deg); }
+  50% { transform: scale(2) rotate(12deg); }
+}
+
+@keyframes north-halo {
+  0%, 100% { transform: scale(0.9); opacity: 0.6; }
+  50% { transform: scale(1.4); opacity: 1; }
+}
+
+.star-north .star-emoji {
+  top: -6px;
+  left: 66%;
+  font-size: 1.15rem;
+  opacity: 1;
+}
+
+/* the card that pops out of a star */
+.star-card {
+  z-index: 5;
+  width: 250px;
+  padding: 0.75rem;
+  border-radius: 18px;
+  background: rgba(30, 14, 54, 0.94);
+  border: 1px solid rgba(224, 170, 255, 0.35);
+  color: #f6ecff;
+  box-shadow: 0 18px 40px rgba(8, 2, 20, 0.6), 0 0 24px rgba(158, 89, 222, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+.star-card.floating {
+  position: absolute;
+  transform: translate(26px, -24px);
+  animation: card-pop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.star-card.floating.flip-x { transform: translate(calc(-100% - 26px), -24px); }
+.star-card.floating.flip-y { transform: translate(26px, calc(-100% + 24px)); }
+.star-card.floating.flip-x.flip-y { transform: translate(calc(-100% - 26px), calc(-100% + 24px)); }
+
+.star-card-north.floating {
+  width: 400px;
+  transform: translate(-50%, 46px);
+}
+
+@keyframes card-pop {
+  from { opacity: 0; scale: 0.85; }
+  to { opacity: 1; scale: 1; }
+}
+
+.star-card.docked {
+  position: relative;
+  width: auto;
+  margin: 1rem auto 0;
+  max-width: 460px;
+  animation: card-pop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.star-card.docked::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border-left: 1px solid rgba(224, 170, 255, 0.35);
+  border-top: 1px solid rgba(224, 170, 255, 0.35);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.star-card-media {
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, #3c1f66, #1a0b2e);
+}
+
+.star-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.star-card-title {
+  margin-top: 0.6rem;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.star-card-sub {
+  font-family: 'Caveat', cursive;
+  font-size: 1.15rem;
+  color: #d9b8ff;
+  line-height: 1.2;
+}
+
+.star-card-sub strong { color: #fbe9ff; }
+
+.star-card-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+  color: #c9a8ef;
+}
+
+.star-card-nav button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(224, 170, 255, 0.35);
+  background: rgba(158, 89, 222, 0.18);
+  color: #fbe9ff;
   font-size: 1.1rem;
-  margin: 0;
+  line-height: 1;
+  cursor: pointer;
+  transition: var(--transition);
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .hobbies-gallery {
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .hobby-caption {
-    padding: 1.25rem;
-  }
-
-  .hobby-title {
-    font-size: 1.1rem;
-  }
-
-  .hobby-emoji {
-    font-size: 1.25rem;
-  }
+.star-card-nav button:hover {
+  background: rgba(158, 89, 222, 0.45);
+  transform: scale(1.08);
 }
 
-@media (max-width: 480px) {
-  .hobbies-gallery {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
+.star-card-close {
+  margin-left: auto;
+  font-size: 0.8rem !important;
+}
+
+/* WANTED poster inside the North Star card */
+.wanted {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.wanted .tiramisu {
+  transform: scale(0.62);
+  margin: -30px -32px;
+}
+
+.wanted-stamp {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffd6a5;
+  border: 2px dashed #ffd6a5;
+  border-radius: 8px;
+  padding: 0.1rem 0.5rem;
+  transform: rotate(-3deg);
+  animation: stamp-wiggle 2.4s ease-in-out infinite;
+}
+
+@keyframes stamp-wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg) scale(1.05); }
+}
+
+.wanted-title {
+  font-family: 'Caveat', cursive;
+  font-size: 1.7rem;
+  line-height: 1.05;
+  margin: 0.25rem 0;
+  color: #fff;
+}
+
+.wanted-body {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #ead7ff;
+}
+
+.wanted-body strong { color: #ffd6a5; }
+
+.wanted-reward {
+  font-family: 'Caveat', cursive;
+  font-size: 1.1rem;
+  color: #f8bbd0;
+  margin: 0.2rem 0 0.45rem;
+}
+
+.wanted-btn {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffd6a5, #f8bbd0);
+  color: #3a1a12;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.wanted-btn:hover {
+  transform: translateY(-2px) rotate(-2deg);
+  box-shadow: 0 6px 18px rgba(255, 190, 120, 0.45);
+}
+
+/* constellation chips under the sky */
+.constellation-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.const-chip {
+  min-height: 40px;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.const-chip:hover {
+  transform: translateY(-2px) rotate(-1.5deg);
+  border-color: var(--accent-color);
+}
+
+.const-chip.on {
+  background: var(--gradient-primary);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(135, 71, 194, 0.4);
+}
+
+.const-chip.north.on {
+  background: linear-gradient(135deg, #ffb877, #f48fb1);
+  color: #3a1a12;
+}
+
+@media (max-width: 640px) {
+  .constellation-intro { font-size: 1.35rem; }
+
+  .star-emoji { font-size: 0.75rem; }
+
+  .star-card.docked { padding: 0.7rem; }
+
+  .wanted { grid-template-columns: 1fr; text-align: center; }
+
+  .wanted .tiramisu { margin: -36px auto -30px; }
+
+  .const-chip { font-size: 0.8rem; padding: 0.35rem 0.8rem; }
+}
+
+/* ----- tiramisu slice (North Star card) ----- */
+/* The tiramisu slice */
+.tiramisu {
+  position: relative;
+  width: 170px;
+  height: 160px;
+  display: grid;
+  place-items: center;
+}
+
+.tira-slice {
+  position: relative;
+  z-index: 1;
+  width: 130px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px 10px 6px 6px;
+  overflow: hidden;
+  box-shadow: 4px 6px 0 rgba(59, 42, 74, 0.15);
+  animation: tira-bob 3.5s ease-in-out infinite;
+}
+
+@keyframes tira-bob {
+  50% { transform: translateY(-6px) rotate(-2deg); }
+}
+
+.tira-layer {
+  display: block;
+}
+
+.tira-cocoa {
+  height: 14px;
+  background:
+    radial-gradient(circle at 20% 40%, #3e2216 1.5px, transparent 2px),
+    radial-gradient(circle at 70% 60%, #3e2216 1.5px, transparent 2px),
+    radial-gradient(circle at 45% 30%, #4e2c1c 1px, transparent 1.5px),
+    #6b3e26;
+  background-size: 18px 14px, 22px 14px, 12px 14px, auto;
+}
+
+.tira-cream {
+  height: 24px;
+  background: #fff3dc;
+}
+
+.tira-sponge {
+  height: 18px;
+  background: repeating-linear-gradient(90deg, #c98a4b 0 14px, #b97a3e 14px 16px);
+}
+
+.tira-plate {
+  position: absolute;
+  bottom: 10px;
+  width: 160px;
+  height: 18px;
+  border-radius: 50%;
+  background: #e8dbf0;
+  box-shadow: inset 0 -3px 0 rgba(135, 71, 194, 0.25);
+}
+
+.tira-sparkle {
+  position: absolute;
+  color: #9e59de;
+  font-size: 1.1rem;
+  animation: twinkle 1.8s ease-in-out infinite;
+}
+
+.tira-sparkle-1 { top: 6px; left: 8px; }
+.tira-sparkle-2 { top: 18px; right: 4px; animation-delay: 0.6s; }
+.tira-sparkle-3 { bottom: 40px; left: -2px; font-size: 0.8rem; animation-delay: 1.2s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ----- mini night sky (Stargazing card) ----- */
+/* ---------- Stargazing night sky ---------- */
+.night-sky {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 70% 20%, #3c1f66 0%, #1a0b2e 55%, #0b0418 100%);
+}
+
+.sky-stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: transparent;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+.sky-stars-1 {
+  box-shadow:
+    20px 30px #fff, 60px 15px #fff, 110px 40px #e0aaff, 150px 22px #fff,
+    35px 75px #fff, 90px 85px #fff, 170px 70px #c77dff, 130px 110px #fff,
+    15px 120px #e0aaff, 60px 140px #fff, 185px 125px #fff, 100px 160px #fff;
+}
+
+.sky-stars-2 {
+  width: 3px;
+  height: 3px;
+  animation-delay: 1.3s;
+  box-shadow:
+    45px 50px #fff, 125px 70px #fff, 80px 115px #e0aaff, 160px 150px #fff, 25px 165px #fff;
+}
+
+.sky-moon {
+  position: absolute;
+  top: 12%;
+  right: 12%;
+  font-size: 1.8rem;
+  filter: drop-shadow(0 0 8px rgba(255, 236, 161, 0.7));
+}
+
+.sky-shooting {
+  position: absolute;
+  top: 18%;
+  left: -30%;
+  width: 70px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #fff);
+  transform: rotate(18deg);
+  animation: shooting 5s ease-in infinite;
+  animation-delay: 1s;
+}
+
+@keyframes shooting {
+  0% { transform: translate(0, 0) rotate(18deg); opacity: 0; }
+  5% { opacity: 1; }
+  25% { transform: translate(260px, 85px) rotate(18deg); opacity: 0; }
+  100% { transform: translate(260px, 85px) rotate(18deg); opacity: 0; }
+}
+
+.sky-hill {
+  position: absolute;
+  bottom: -40%;
+  left: -20%;
+  width: 140%;
+  height: 60%;
+  border-radius: 50%;
+  background: #12081f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-dust span,
+  .big-moon,
+  .big-shooting,
+  .star-core,
+  .star-north .star-core,
+  .star-north::before,
+  .constellation-lines line.north-ray.lit,
+  .star-card,
+  .wanted-stamp,
+  .tira-slice,
+  .tira-sparkle,
+  .sky-stars,
+  .sky-shooting {
+    animation: none !important;
+  }
+
+  .big-shooting,
+  .sky-shooting {
+    display: none;
   }
 }
