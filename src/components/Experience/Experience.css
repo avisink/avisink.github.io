@@ -2,115 +2,218 @@
   background: linear-gradient(180deg, var(--background-100) 0%, var(--background-50) 100%);
 }
 
-.experience-timeline {
+.experience-section .container {
+  width: 100%;
+}
+
+.quest-intro {
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  color: var(--text-secondary);
+  margin: -1rem 0 2rem;
+}
+
+.quest-trail {
   position: relative;
-  padding-left: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 3.6rem;
 }
 
-.experience-timeline::before {
-  display: none;
+/* the dotted trail the pins sit on */
+.quest-trail::before {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: 1.4rem;
+  border-left: 3px dotted var(--accent-color);
+  opacity: 0.55;
 }
 
-.experience-item {
+.quest-trail::after {
+  content: '🏁';
+  position: absolute;
+  left: 0.85rem;
+  bottom: -0.6rem;
+  font-size: 1.1rem;
+}
+
+.quest-stop {
   position: relative;
-  margin-bottom: 3rem;
-  padding-left: 0;
+  margin-bottom: 2rem;
 }
 
-.experience-item:last-child {
+.quest-stop:last-child {
   margin-bottom: 0;
 }
 
-.experience-icon {
-  display: none;
-}
-
-.experience-item:hover .experience-icon {
-  border-color: var(--accent-cyan-light);
-  color: var(--accent-cyan-light);
-  transform: scale(1.1);
-}
-
-.experience-content {
+.quest-pin {
+  position: absolute;
+  top: 1.1rem;
+  left: -3.6rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  font-size: 1.35rem;
+  border-radius: 50%;
   background: var(--bg-tertiary);
-  padding: 2rem;
-  border-radius: 12px;
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 0 5px var(--bg-secondary), 0 6px 16px rgba(135, 71, 194, 0.3);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.quest-stop:first-child .quest-pin {
+  background: var(--gradient-primary);
+  animation: pin-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pin-pulse {
+  0%, 100% { box-shadow: 0 0 0 5px var(--bg-secondary), 0 0 0 7px rgba(158, 89, 222, 0.5); }
+  50% { box-shadow: 0 0 0 5px var(--bg-secondary), 0 0 0 14px rgba(158, 89, 222, 0); }
+}
+
+.quest-stop:hover .quest-pin {
+  transform: scale(1.15) rotate(-12deg);
+}
+
+.quest-card {
+  --tilt: -0.5deg;
+  position: relative;
+  padding: 1.6rem 1.75rem;
+  border-radius: 20px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
-  transition: var(--transition);
-  border-left: 4px solid transparent;
+  transform: rotate(var(--tilt));
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-.experience-item:hover .experience-content {
+.quest-stop:nth-child(2n) .quest-card { --tilt: 0.4deg; }
+
+/* little speech-bubble notch pointing at the pin */
+.quest-card::before {
+  content: '';
+  position: absolute;
+  top: 1.85rem;
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border-left: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  transform: rotate(45deg);
+}
+
+.quest-stop:hover .quest-card {
+  transform: rotate(0deg) translateX(6px);
   box-shadow: var(--shadow-md);
-  border-left-color: var(--primary-color);
-  transform: translateX(8px);
+  border-color: var(--accent-color);
 }
 
-.experience-title {
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  color: var(--text-primary);
-  font-family: 'Playfair Display', serif;
+.experience-section.visible .quest-stop {
+  animation: quest-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--q) * 0.08s);
 }
 
-.experience-company {
-  font-size: 1.1rem;
-  color: var(--primary-color);
-  font-weight: 600;
-  margin-bottom: 0.75rem;
+@keyframes quest-in {
+  from { opacity: 0; transform: translateX(-20px); }
 }
 
-.experience-meta {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  margin-bottom: 1rem;
+.quest-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.4rem;
+  margin-bottom: 0.7rem;
 }
 
-.highlight {
-  color: var(--secondary-color);
+.quest-chip {
+  font-size: 0.75rem;
   font-weight: 600;
-}
-
-.period,
-.location {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
   color: var(--text-secondary);
+  background: var(--bg-secondary);
 }
 
-.experience-description {
+.quest-badge {
+  color: #5e3410;
+  background: linear-gradient(135deg, #ffeed9, #ffd6a5);
+  border-color: transparent;
+}
+
+.quest-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.quest-company {
+  font-family: 'Caveat', cursive;
+  font-size: 1.35rem;
+  color: var(--primary-color);
+  margin: 0.1rem 0 0.8rem;
+}
+
+:root[data-theme="dark"] .quest-company { color: #d9b8ff; }
+
+.quest-list {
   list-style: none;
+  margin: 0;
   padding: 0;
 }
 
-.experience-description li {
+.quest-list li {
   position: relative;
   padding-left: 1.5rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.55rem;
   line-height: 1.6;
   color: var(--text-primary);
 }
 
-.experience-description li::before {
-  content: '▸';
+.quest-list li::before {
+  content: '✦';
   position: absolute;
   left: 0;
-  color: var(--primary-color);
-  font-weight: bold;
+  top: 0.05rem;
+  color: var(--accent-color);
+  transition: transform 0.3s ease;
 }
 
-@media (max-width: 768px) {
-  .experience-timeline {
-    padding-left: 0;
+.quest-list li:hover::before {
+  transform: rotate(45deg) scale(1.3);
+}
+
+@media (max-width: 640px) {
+  .quest-trail { padding-left: 2.9rem; }
+
+  .quest-trail::before { left: 1.05rem; }
+
+  .quest-trail::after { left: 0.5rem; }
+
+  .quest-pin {
+    left: -2.9rem;
+    width: 2.3rem;
+    height: 2.3rem;
+    font-size: 1.1rem;
   }
 
-  .experience-item {
-    padding-left: 0;
-  }
+  .quest-card { padding: 1.25rem 1.1rem; }
 
-  .experience-content {
-    padding: 1.5rem;
+  .quest-card::before { top: 1.6rem; }
+
+  .quest-title { font-size: 1.2rem; }
+
+  .quest-intro { font-size: 1.35rem; margin-top: -0.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quest-stop:first-child .quest-pin,
+  .experience-section.visible .quest-stop {
+    animation: none;
   }
 }

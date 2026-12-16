@@ -2,128 +2,183 @@
   background: linear-gradient(180deg, var(--background-100) 0%, var(--background-50) 100%);
 }
 
+.awards-section .container {
+  width: 100%;
+}
+
+.awards-intro {
+  font-family: 'Caveat', cursive;
+  font-size: 1.55rem;
+  color: var(--text-secondary);
+  margin: -1rem 0 0;
+}
+
 .awards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2.5rem 2rem;
-  margin-top: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 3rem 2rem;
+  margin-top: 3.25rem;
 }
 
 .award-card {
+  --tilt: -1deg;
+  --rib1: #b47fe6;
+  --rib2: #8747c2;
   height: 100%;
+  position: relative;
+  padding: 3.1rem 1.6rem 1.6rem;
+  border-radius: 20px;
+  text-align: center;
   background: var(--bg-tertiary);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
-  padding: 2rem;
-  text-align: center;
-  transition: var(--transition);
-  position: relative;
-  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transform: rotate(var(--tilt));
+  transform-origin: 50% 0;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-.award-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, rgba(135, 71, 194, 0.1) 0%, rgba(190, 150, 227, 0.1) 100%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.award-card:hover::before {
-  opacity: 1;
-}
+/* ribbon flavors */
+.awards-grid > :nth-child(4n + 2) .award-card { --tilt: 1deg; --rib1: #f8bbd0; --rib2: #ec407a; }
+.awards-grid > :nth-child(4n + 3) .award-card { --tilt: -0.4deg; --rib1: #ffd6a5; --rib2: #f59e0b; }
+.awards-grid > :nth-child(4n + 4) .award-card { --tilt: 0.6deg; --rib1: #b2ebf2; --rib2: #26a6b8; }
 
 .award-card:hover {
-  transform: translateY(-8px) scale(1.02);
+  animation: medal-swing 0.9s ease-in-out;
   box-shadow: var(--shadow-lg);
-  border-color: var(--secondary-color);
+  border-color: var(--accent-color);
 }
 
-.award-icon {
-  font-size: 3rem;
-  color: var(--accent-amber);
-  margin-bottom: 1rem;
-  display: flex;
-  justify-content: center;
+@keyframes medal-swing {
+  0% { transform: rotate(var(--tilt)); }
+  30% { transform: rotate(3deg) translateY(-4px); }
+  60% { transform: rotate(-2deg) translateY(-4px); }
+  100% { transform: rotate(0deg) translateY(-4px); }
+}
+
+.award-card:hover { transform: rotate(0deg) translateY(-4px); }
+
+/* the rosette medal pinned to the top edge */
+.rosette {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  width: 66px;
+  height: 66px;
+  transform: translateX(-50%);
+}
+
+.rosette-disc {
   position: relative;
   z-index: 1;
-  transition: var(--transition);
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, var(--rib1) 0 10deg, var(--rib2) 10deg 20deg);
+  box-shadow: 0 6px 14px rgba(40, 10, 80, 0.25);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.award-card:hover .award-icon {
-  transform: scale(1.15) rotate(-5deg);
-  color: var(--accent-amber-dark);
-  filter: drop-shadow(0 4px 8px rgba(255, 183, 77, 0.4));
+.rosette-disc::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: #fffaf3;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12);
 }
+
+.rosette-emoji {
+  position: relative;
+  font-size: 1.55rem;
+}
+
+.award-card:hover .rosette-disc {
+  transform: rotate(25deg) scale(1.08);
+}
+
+.award-card:hover .rosette-emoji {
+  display: inline-block;
+  transform: rotate(-25deg);
+}
+
+.rosette-tail {
+  position: absolute;
+  top: 44px;
+  width: 18px;
+  height: 34px;
+  background: var(--rib2);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+
+.rosette-tail-l { left: 14px; transform: rotate(16deg); }
+.rosette-tail-r { right: 14px; transform: rotate(-16deg); background: var(--rib1); }
 
 .award-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0.4rem 0 0.6rem;
   color: var(--text-primary);
   font-family: 'Playfair Display', serif;
-  position: relative;
-  z-index: 1;
+  line-height: 1.3;
 }
 
 .award-issuer {
-  font-size: 1rem;
+  font-size: 0.92rem;
   color: var(--primary-color);
   font-weight: 500;
   margin-bottom: 1rem;
-  position: relative;
-  z-index: 1;
 }
+
+:root[data-theme="dark"] .award-issuer { color: #d9b8ff; }
 
 .award-meta {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 1rem;
+  gap: 0.5rem;
   flex-wrap: wrap;
-  position: relative;
-  z-index: 1;
 }
 
 .award-years {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.4rem;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
 }
 
 .award-year {
   background: var(--gradient-primary);
-  color: white;
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  display: inline-block;
+  color: #fff;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
   white-space: nowrap;
 }
 
 .award-level {
-  background: rgba(190, 150, 227, 0.15);
-  color: var(--secondary-color);
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-family: 'Caveat', cursive;
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+}
+
+.award-level::before {
+  content: '· ';
 }
 
 @media (max-width: 768px) {
   .awards-grid {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 2.75rem;
   }
 
-  .award-card {
-    padding: 1.5rem;
-  }
+  .award-card { padding: 2.9rem 1.25rem 1.35rem; }
+
+  .awards-intro { font-size: 1.35rem; margin-top: -0.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .award-card:hover { animation: none; }
 }
