@@ -177,9 +177,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
-  width: 150px;
-  padding: 0.9rem 0.9rem 0.8rem;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 190px;
+  padding: 1.2rem 1.1rem 1rem;
   border-left: 2px dashed var(--pass-line);
   border-radius: 0 20px 20px 0;
   background: linear-gradient(160deg, rgba(158, 89, 222, 0.12), rgba(244, 143, 177, 0.14));
@@ -189,13 +190,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  line-height: 1.1;
+  gap: 0.2rem;
+  line-height: 1.15;
 }
 
 .bp-stub-row span {
-  font-size: 0.55rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--pass-soft);
 }
@@ -210,7 +212,7 @@
   flex: none;
   width: 52px;
   height: 52px;
-  margin-top: 0.2rem;
+  margin-top: 0.35rem;
   border-radius: 50%;
   border: none;
   background: var(--gradient-primary);
@@ -293,6 +295,7 @@
     border-left: none;
     border-top: 2px dashed var(--pass-line);
     border-radius: 0 0 20px 20px;
+    gap: 0.3rem;
     padding: 0.7rem 1rem;
   }
 
