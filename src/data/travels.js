@@ -37,7 +37,7 @@ export const travels = [
     rank: 2,
     note: 'home base 💜 (277 places and counting)',
     also: ['Round Rock', 'Pflugerville', 'Sunset Valley', 'San Marcos', 'Manor', 'Georgetown'],
-    photos: [],
+    photos: ['/travel/austin/1.webp', '/travel/austin/2.webp'],
   },
   {
     city: 'Newark & North Jersey',
@@ -46,7 +46,7 @@ export const travels = [
     emoji: '🌆',
     when: '2023 – now',
     also: ['Irvington', 'Maplewood', 'West Orange', 'Elizabeth', 'Union', 'Jersey City'],
-    photos: [],
+    photos: ['/travel/newark/1.webp', '/travel/newark/2.webp'],
   },
   {
     city: 'Houston',
@@ -56,7 +56,7 @@ export const travels = [
     when: 'Nov 2026',
     rank: 5,
     also: ['Katy', 'Sugar Land', 'Ellinger'],
-    photos: [],
+    photos: ['/travel/houston/1.webp', '/travel/houston/2.webp'],
   },
   {
     city: 'Washington',
@@ -65,7 +65,7 @@ export const travels = [
     emoji: '🏛️',
     when: 'Sep 2026',
     also: ['Arlington, VA', 'Laurel, MD', 'Bladensburg, MD', 'Riverdale Park, MD', 'Landover, MD'],
-    photos: [],
+    photos: ['/travel/washington-dc/1.webp', '/travel/washington-dc/2.webp'],
   },
   {
     city: 'Dallas',
@@ -73,7 +73,7 @@ export const travels = [
     stamp: 'TX',
     emoji: '🌵',
     when: 'Sep 2026',
-    photos: [],
+    photos: ['/travel/dallas/1.webp'],
   },
   {
     city: 'San Francisco',
@@ -83,7 +83,7 @@ export const travels = [
     when: 'Summer 2025 & 2026',
     note: 'Futureforce summer, then back for more',
     also: ['Daly City', 'San Bruno'],
-    photos: [],
+    photos: ['/travel/san-francisco/1.webp', '/travel/san-francisco/2.webp'],
   },
   {
     city: 'Oakland & the East Bay',
@@ -92,7 +92,7 @@ export const travels = [
     emoji: '🌳',
     when: 'Summer 2025 & 2026',
     also: ['Berkeley', 'Emeryville', 'Pinole', 'Fremont', 'Union City'],
-    photos: [],
+    photos: ['/travel/oakland/1.webp', '/travel/oakland/2.webp'],
   },
   {
     city: 'San Jose & the South Bay',
@@ -101,7 +101,7 @@ export const travels = [
     emoji: '💻',
     when: 'Summer 2026',
     also: ['Palo Alto', 'Stanford', 'Santa Clara', 'Milpitas', 'Menlo Park'],
-    photos: [],
+    photos: ['/travel/san-jose/1.webp', '/travel/san-jose/2.webp'],
   },
   {
     city: 'Lake Tahoe',
@@ -110,16 +110,7 @@ export const travels = [
     emoji: '🏔️',
     when: 'Summer 2026',
     also: ['Truckee', 'Kings Beach', 'Incline Village, NV'],
-    photos: [],
-  },
-  {
-    city: 'Roseville',
-    state: 'California',
-    stamp: 'CA',
-    emoji: '🌲',
-    when: 'Summer 2026',
-    also: ['Rocklin', 'Auburn'],
-    photos: [],
+    photos: ['/travel/lake-tahoe/1.webp', '/travel/lake-tahoe/2.webp'],
   },
   {
     city: 'New York City',
@@ -129,15 +120,7 @@ export const travels = [
     when: 'Dec 2023, Jan & Jun 2026',
     rank: 3,
     note: 'two whole “nyc dilly dally” lists 🗺️',
-    photos: [],
-  },
-  {
-    city: 'Las Vegas',
-    state: 'Nevada',
-    stamp: 'NV',
-    emoji: '🎰',
-    when: 'May 2026',
-    photos: [],
+    photos: ['/travel/new-york-city/1.webp', '/travel/new-york-city/2.webp'],
   },
   {
     city: 'Chicago',
@@ -147,15 +130,7 @@ export const travels = [
     when: 'Spring 2026',
     rank: 4,
     also: ['Downers Grove', 'Burr Ridge'],
-    photos: [],
-  },
-  {
-    city: 'Indianapolis',
-    state: 'Indiana',
-    stamp: 'IN',
-    emoji: '🏁',
-    when: 'Mar 2026',
-    photos: [],
+    photos: ['/travel/chicago/1.webp', '/travel/chicago/2.webp'],
   },
   {
     city: 'Baltimore',
@@ -163,7 +138,7 @@ export const travels = [
     stamp: 'MD',
     emoji: '🦀',
     when: 'Mar 2026',
-    photos: [],
+    photos: ['/travel/baltimore/1.webp', '/travel/baltimore/2.webp'],
   },
   {
     city: 'San Antonio',
@@ -171,7 +146,7 @@ export const travels = [
     stamp: 'TX',
     emoji: '🌮',
     when: 'Mar 2026',
-    photos: [],
+    photos: ['/travel/san-antonio/1.webp', '/travel/san-antonio/2.webp'],
   },
   {
     city: 'Santa Cruz',
@@ -180,7 +155,7 @@ export const travels = [
     emoji: '🎢',
     when: '2025',
     also: ['Capitola', 'Pleasure Point'],
-    photos: [],
+    photos: ['/travel/santa-cruz/1.webp', '/travel/santa-cruz/2.webp'],
   },
   {
     city: 'Huntington',
@@ -189,15 +164,7 @@ export const travels = [
     emoji: '⛵',
     when: '2025',
     also: ['Cold Spring Harbor', 'Huntington Station', 'South Huntington'],
-    photos: [],
-  },
-  {
-    city: 'Boston',
-    state: 'Massachusetts',
-    stamp: 'MA',
-    emoji: '🦞',
-    when: 'Aug 2025',
-    photos: [],
+    photos: ['/travel/huntington/1.webp', '/travel/huntington/2.webp'],
   },
   {
     city: 'San Diego',
@@ -207,7 +174,7 @@ export const travels = [
     when: '2025',
     rank: 1,
     note: 'my favorite city, no contest 💙',
-    photos: [],
+    photos: ['/travel/san-diego/1.webp', '/travel/san-diego/2.webp'],
   },
   {
     city: 'Los Angeles',
@@ -215,7 +182,7 @@ export const travels = [
     stamp: 'CA',
     emoji: '🌴',
     when: '~2024',
-    photos: [],
+    photos: ['/travel/los-angeles/1.webp'],
   },
   {
     city: 'Vallejo',
@@ -223,7 +190,7 @@ export const travels = [
     stamp: 'CA',
     emoji: '🎡',
     when: '~2024',
-    photos: [],
+    photos: ['/travel/vallejo/1.webp', '/travel/vallejo/2.webp'],
   },
   {
     city: 'Anaheim',
@@ -232,6 +199,6 @@ export const travels = [
     emoji: '🤖',
     when: '2024',
     note: 'ASABE robotics competition',
-    photos: [],
+    photos: ['/travel/anaheim/1.webp', '/travel/anaheim/2.webp'],
   },
 ]
