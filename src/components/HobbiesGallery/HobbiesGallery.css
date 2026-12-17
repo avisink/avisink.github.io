@@ -14,7 +14,7 @@
 
 .constellation-intro {
   text-align: center;
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-size: 1.6rem;
   color: var(--text-primary);
   margin-bottom: 1rem;
@@ -23,7 +23,7 @@
 
 .constellation-hint {
   display: block;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Twemoji', 'Inter', sans-serif;
   font-size: 0.85rem;
   color: var(--text-secondary);
 }
@@ -174,7 +174,7 @@
 .constellation-name {
   position: absolute;
   transform: translate(-50%, -50%);
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-size: 1.15rem;
   white-space: nowrap;
   color: rgba(224, 190, 255, 0.4);
@@ -195,7 +195,7 @@
 .north-caption {
   position: absolute;
   transform: translate(-50%, 26px);
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-size: 1.15rem;
   color: var(--north);
   white-space: nowrap;
@@ -418,7 +418,7 @@
 }
 
 .star-card-sub {
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-size: 1.15rem;
   color: #d9b8ff;
   line-height: 1.2;
@@ -491,7 +491,7 @@
 }
 
 .wanted-title {
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-size: 1.7rem;
   line-height: 1.05;
   margin: 0.25rem 0;
@@ -507,7 +507,7 @@
 .wanted-body strong { color: #ffd6a5; }
 
 .wanted-reward {
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-size: 1.1rem;
   color: #f8bbd0;
   margin: 0.2rem 0 0.45rem;
@@ -784,7 +784,7 @@
 }
 
 .mini-postcard b { font-size: 1.5rem; line-height: 1; }
-.mini-postcard i { font-style: normal; font-family: 'Caveat', cursive; font-size: 0.95rem; }
+.mini-postcard i { font-style: normal; font-family: 'Twemoji', 'Caveat', cursive; font-size: 0.95rem; }
 
 .mini-postcard-0 { transform: translate(-115%, -55%) rotate(-12deg); }
 .mini-postcard-1 { transform: translate(-50%, -45%) rotate(3deg); z-index: 1; }
@@ -825,7 +825,7 @@
 }
 
 .journal-open-btn span {
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-weight: 400;
   font-size: 1rem;
 }

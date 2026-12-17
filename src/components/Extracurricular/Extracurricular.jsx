@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Logo } from '../../data/logos'
 import HobbiesGallery from '../HobbiesGallery/HobbiesGallery'
 import './Extracurricular.css'
 
@@ -37,7 +38,9 @@ const ClubCard = ({ org, index }) => {
           tabIndex={flipped ? -1 : 0}
           onClick={() => flip(true)}
         >
-          <span className="club-sticker" aria-hidden="true">{org.emoji}</span>
+          <span className="club-sticker" aria-hidden="true">
+            {org.logo ? <Logo name={org.logo} className="club-logo" /> : org.emoji}
+          </span>
           <h3 className="club-name">{org.name}</h3>
           <ul className="club-chips">
             {org.roles.map((role) => {
@@ -64,7 +67,9 @@ const ClubCard = ({ org, index }) => {
           }}
         >
           <div className="club-back-head">
-            <span className="club-back-emoji" aria-hidden="true">{org.emoji}</span>
+            <span className="club-back-emoji" aria-hidden="true">
+              {org.logo ? <Logo name={org.logo} className="club-back-logo" /> : org.emoji}
+            </span>
             <span className="club-back-name">{org.name}</span>
           </div>
           <div className="club-back-scroll">
@@ -149,6 +154,7 @@ const Extracurricular = () => {
     },
     {
       name: 'W.E.B. Du Bois Honors Program, HTU',
+      logo: 'htu',
       emoji: '📜',
       roles: [
         {
@@ -169,6 +175,7 @@ const Extracurricular = () => {
     },
     {
       name: 'Collegiate 100, HT Chapter',
+      logo: 'collegiate100',
       emoji: '💯',
       roles: [
         {
@@ -211,6 +218,7 @@ const Extracurricular = () => {
     },
     {
       name: 'National Society of Black Engineers (NSBE)',
+      logo: 'nsbe',
       emoji: '⚙️',
       roles: [
         {
@@ -229,6 +237,7 @@ const Extracurricular = () => {
     },
     {
       name: 'Campus Technology & Library Learning Resources Committee',
+      logo: 'htu',
       emoji: '📚',
       roles: [
         {
@@ -241,6 +250,7 @@ const Extracurricular = () => {
     },
     {
       name: 'Apple Coding Club, HTU',
+      logo: 'apple',
       emoji: '🍎',
       roles: [
         {

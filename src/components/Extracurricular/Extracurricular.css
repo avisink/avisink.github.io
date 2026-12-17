@@ -25,7 +25,7 @@
   border-radius: 999px;
   background: transparent;
   color: var(--text-secondary);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Twemoji', 'Inter', sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
@@ -44,7 +44,7 @@
 }
 
 .clubs-intro {
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-size: 1.55rem;
   color: var(--text-secondary);
   margin-bottom: 1.75rem;
@@ -174,7 +174,7 @@
 }
 
 .club-name {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Twemoji', 'Playfair Display', serif;
   font-size: 1.12rem;
   line-height: 1.25;
   color: var(--text-primary);
@@ -252,7 +252,7 @@
 
 .club-hint {
   margin-top: auto;
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-size: 1.15rem;
   color: var(--accent-color);
   opacity: 0.85;
@@ -282,10 +282,23 @@
   border-bottom: 2px dashed var(--border-color);
 }
 
-.club-back-emoji { font-size: 1.2rem; }
+.club-back-emoji { font-size: 1.2rem; display: inline-flex; }
+
+.club-logo {
+  width: 74%;
+  height: 74%;
+  object-fit: contain;
+  transform: rotate(8deg); /* undo the sticker tilt so logos sit straight */
+}
+
+.club-back-logo {
+  width: 1.4rem;
+  height: 1.4rem;
+  object-fit: contain;
+}
 
 .club-back-name {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Twemoji', 'Playfair Display', serif;
   font-weight: 700;
   font-size: 0.95rem;
   color: var(--text-primary);
@@ -350,7 +363,7 @@
   border: none;
   border-radius: 999px;
   background: transparent;
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-size: 1.15rem;
   color: var(--accent-color);
   cursor: pointer;

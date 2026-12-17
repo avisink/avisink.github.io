@@ -566,7 +566,7 @@
   font-weight: 600;
   margin-bottom: 0.75rem;
   color: var(--text-primary);
-  font-family: 'Playfair Display', serif;
+  font-family: 'Twemoji', 'Playfair Display', serif;
 }
 
 .project-meta {

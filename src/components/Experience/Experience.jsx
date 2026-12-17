@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import './Experience.css'
+import { Logo } from '../../data/logos'
 
 const Experience = () => {
   const sectionRef = useRef(null)
@@ -31,6 +32,7 @@ const Experience = () => {
     {
       title: 'AI Studio Fellow, Machine Learning',
       company: 'Break Through Tech AI Studio × Flow',
+      logo: 'breakthroughtech',
       period: 'September 2026 – Present',
       location: 'Remote',
       emoji: '🧠',
@@ -45,6 +47,7 @@ const Experience = () => {
       title: 'Software Engineering Intern',
       emoji: '🔍',
       company: 'Salesforce · Automation Debug Experience Team',
+      logo: 'salesforce',
       period: 'May 2026 – August 2026',
       location: 'San Francisco, CA',
       description: [
@@ -57,6 +60,7 @@ const Experience = () => {
       title: 'Python Instructor',
       emoji: '🐍',
       company: 'Huston-Tillotson University',
+      logo: 'htu',
       period: 'October 2025 – November 2025',
       location: 'Austin, TX',
       description: [
@@ -69,6 +73,7 @@ const Experience = () => {
       title: 'Sales Intern, Campus Merchandise Store',
       emoji: '🛍️',
       company: 'Huston-Tillotson University',
+      logo: 'htu',
       period: 'August 2025 – Present',
       location: 'Austin, TX',
       description: [
@@ -79,6 +84,7 @@ const Experience = () => {
       title: 'Tech Intern',
       emoji: '💼',
       company: 'Salesforce × CodePath',
+      logo: 'salesforce',
       period: 'June 2025 – August 2025',
       location: 'San Francisco, CA',
       description: [
@@ -92,6 +98,7 @@ const Experience = () => {
       title: 'Student Academic Success & Peer Learning Coach',
       emoji: '📚',
       company: 'Huston-Tillotson University',
+      logo: 'htu',
       period: 'January 2024 – October 2026',
       location: 'Austin, TX',
       description: [
@@ -139,8 +146,8 @@ const Experience = () => {
         <ol className="quest-trail">
           {experiences.map((exp, index) => (
             <li key={exp.title + exp.company} className="quest-stop" style={{ '--q': index }}>
-              <span className="quest-pin" aria-hidden="true">
-                {exp.emoji}
+              <span className={`quest-pin ${exp.logo ? 'has-logo' : ''}`} aria-hidden="true">
+                {exp.logo ? <Logo name={exp.logo} className="quest-logo" /> : exp.emoji}
               </span>
               <article className="quest-card">
                 <div className="quest-chips">

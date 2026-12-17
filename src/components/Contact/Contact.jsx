@@ -109,6 +109,10 @@ const Contact = () => {
 
         <p className="contact-footer">
           designed &amp; built by Ayo with React, lots of purple and even more matcha 🍵 · {new Date().getFullYear()}
+          <br />
+          <small className="contact-credit">
+            emoji by <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener noreferrer">Twemoji</a> (CC-BY 4.0)
+          </small>
         </p>
       </div>
     </section>

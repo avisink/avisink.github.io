@@ -18,7 +18,7 @@
 }
 
 .skills-intro {
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-size: 1.6rem;
   color: var(--text-secondary);
 }
@@ -169,14 +169,14 @@
 }
 
 .jar-tag h3 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Twemoji', 'Playfair Display', serif;
   font-size: 1.15rem;
   line-height: 1.2;
   color: var(--text-primary);
 }
 
 .jar-note {
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-size: 1.05rem;
   color: var(--text-secondary);
   line-height: 1;
@@ -206,6 +206,24 @@
   transform: rotate(var(--rot));
   cursor: default;
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.candy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* tiny logo sits in a little white dot so dark logos stay visible */
+.candy-logo {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 2px;
+  margin-left: -0.35rem;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
 }
 
 .candy:nth-child(2n) { --rot: 1.5deg; }

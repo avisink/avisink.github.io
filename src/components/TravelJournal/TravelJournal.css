@@ -51,13 +51,13 @@
 }
 
 .journal-kicker {
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-size: 1.15rem;
   color: var(--paper-soft);
 }
 
 .journal-head h3 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Twemoji', 'Playfair Display', serif;
   font-size: 2rem;
   line-height: 1.1;
 }
@@ -113,7 +113,7 @@
 }
 
 .journal-group {
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-size: 1.6rem;
   font-weight: 700;
   margin: 0.5rem 0 1rem;
@@ -212,7 +212,7 @@
 }
 
 .postcard-placeholder small {
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-size: 1rem;
   color: #7a4a9a;
 }
@@ -269,7 +269,7 @@
 }
 
 .postcard-body h4 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Twemoji', 'Playfair Display', serif;
   font-size: 1.2rem;
 }
 
@@ -297,7 +297,7 @@
 }
 
 .postcard-note {
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-size: 1.15rem;
   line-height: 1.2;
   margin-top: 0.3rem;
@@ -324,7 +324,7 @@
 }
 
 .postcard-next span { font-size: 2.4rem; }
-.postcard-next p { font-family: 'Caveat', cursive; font-size: 1.6rem; }
+.postcard-next p { font-family: 'Twemoji', 'Caveat', cursive; font-size: 1.6rem; }
 .postcard-next small { color: var(--paper-soft); }
 
 @media (max-width: 640px) {
@@ -336,7 +336,7 @@
   .journal-head h3 { font-size: 1.6rem; }
 
   .journal-group {
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-size: 1.6rem;
   font-weight: 700;
   margin: 0.5rem 0 1rem;
@@ -358,7 +358,7 @@
 
 @media (max-width: 480px) {
   .journal-group {
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-size: 1.6rem;
   font-weight: 700;
   margin: 0.5rem 0 1rem;
