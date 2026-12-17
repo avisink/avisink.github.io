@@ -113,15 +113,6 @@ export const travels = [
     photos: ['/travel/lake-tahoe/1.webp', '/travel/lake-tahoe/2.webp'],
   },
   {
-    city: 'Roseville',
-    state: 'California',
-    stamp: 'CA',
-    emoji: '🌲',
-    when: 'Summer 2026',
-    also: ['Rocklin', 'Auburn'],
-    photos: [],
-  },
-  {
     city: 'New York City',
     state: 'New York',
     stamp: 'NY',
@@ -132,14 +123,6 @@ export const travels = [
     photos: ['/travel/new-york-city/1.webp', '/travel/new-york-city/2.webp'],
   },
   {
-    city: 'Las Vegas',
-    state: 'Nevada',
-    stamp: 'NV',
-    emoji: '🎰',
-    when: 'May 2026',
-    photos: [],
-  },
-  {
     city: 'Chicago',
     state: 'Illinois',
     stamp: 'IL',
@@ -148,14 +131,6 @@ export const travels = [
     rank: 4,
     also: ['Downers Grove', 'Burr Ridge'],
     photos: ['/travel/chicago/1.webp', '/travel/chicago/2.webp'],
-  },
-  {
-    city: 'Indianapolis',
-    state: 'Indiana',
-    stamp: 'IN',
-    emoji: '🏁',
-    when: 'Mar 2026',
-    photos: [],
   },
   {
     city: 'Baltimore',
@@ -190,14 +165,6 @@ export const travels = [
     when: '2025',
     also: ['Cold Spring Harbor', 'Huntington Station', 'South Huntington'],
     photos: ['/travel/huntington/1.webp', '/travel/huntington/2.webp'],
-  },
-  {
-    city: 'Boston',
-    state: 'Massachusetts',
-    stamp: 'MA',
-    emoji: '🦞',
-    when: 'Aug 2025',
-    photos: [],
   },
   {
     city: 'San Diego',
