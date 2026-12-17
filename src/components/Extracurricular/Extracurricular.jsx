@@ -2,23 +2,107 @@ import { useEffect, useRef, useState } from 'react'
 import HobbiesGallery from '../HobbiesGallery/HobbiesGallery'
 import './Extracurricular.css'
 
-// Giphy API helper function
-const fetchGiphyGif = async (searchTerm, apiKey) => {
-  try {
-    const response = await fetch(
-      `https://api.giphy.com/v1/gifs/search?api_key=${apiKey}&q=${encodeURIComponent(searchTerm)}&limit=1&rating=g&lang=en`
-    )
-    const data = await response.json()
-    if (data.data && data.data.length > 0) {
-      return data.data[0].images.original.url
-    }
-    // Fallback to a default GIF if no results
-    return `https://media.giphy.com/media/3o7aD2saQpm4jHuPy0/giphy.gif`
-  } catch (error) {
-    console.error(`Error fetching GIF for ${searchTerm}:`, error)
-    // Fallback to a default GIF on error
-    return `https://media.giphy.com/media/3o7aD2saQpm4jHuPy0/giphy.gif`
+const badgeFor = (period) =>
+  period === 'Current'
+    ? { cls: 'now', label: 'now ✨' }
+    : period === 'Previous'
+      ? { cls: 'past', label: 'past era' }
+      : { cls: 'year', label: period }
+
+// uniform flip card: sticker + titles on the front, the details on the back
+const ClubCard = ({ org, index }) => {
+  const [flipped, setFlipped] = useState(false)
+  const backRef = useRef(null)
+  const frontRef = useRef(null)
+
+  const flip = (next) => {
+    setFlipped(next)
+    // move focus to the face that's now showing
+    requestAnimationFrame(() => (next ? backRef.current : frontRef.current)?.focus())
   }
+
+  return (
+    <article
+      className={`club-card ${flipped ? 'is-flipped' : ''}`}
+      style={{ '--o': index }}
+    >
+      <span className="club-tape" aria-hidden="true" />
+      <div className="club-inner">
+        <button
+          ref={frontRef}
+          type="button"
+          className="club-face club-front"
+          aria-expanded={flipped}
+          aria-label={`${org.name}: show details`}
+          tabIndex={flipped ? -1 : 0}
+          onClick={() => flip(true)}
+        >
+          <span className="club-sticker" aria-hidden="true">{org.emoji}</span>
+          <h3 className="club-name">{org.name}</h3>
+          <ul className="club-chips">
+            {org.roles.map((role) => {
+              const badge = badgeFor(role.period)
+              return (
+                <li key={role.title} className={`club-chip ${badge.cls}`}>
+                  <span aria-hidden="true">{role.icon}</span>
+                  <span className="club-chip-title">{role.title}</span>
+                  <span className={`club-badge ${badge.cls}`}>{badge.label}</span>
+                </li>
+              )
+            })}
+          </ul>
+          <span className="club-hint" aria-hidden="true">tap to flip ↻</span>
+        </button>
+
+        <div
+          ref={backRef}
+          className="club-face club-back"
+          tabIndex={-1}
+          aria-hidden={!flipped}
+          onClick={(e) => {
+            if (!e.target.closest('a')) flip(false)
+          }}
+        >
+          <div className="club-back-head">
+            <span className="club-back-emoji" aria-hidden="true">{org.emoji}</span>
+            <span className="club-back-name">{org.name}</span>
+          </div>
+          <div className="club-back-scroll">
+            {org.roles.map((role) => (
+              <div key={role.title} className="club-detail">
+                <h4 className="club-detail-title">
+                  <span aria-hidden="true">{role.icon}</span> {role.title}
+                </h4>
+                <p className="club-detail-desc">{role.description}</p>
+                {role.link && (
+                  <a
+                    href={role.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="club-link"
+                    tabIndex={flipped ? 0 : -1}
+                  >
+                    ▶ {role.linkLabel || 'Watch Presentation'}
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="club-back-btn"
+            tabIndex={flipped ? 0 : -1}
+            onClick={(e) => {
+              e.stopPropagation()
+              flip(false)
+            }}
+          >
+            ↺ flip back
+          </button>
+        </div>
+      </div>
+    </article>
+  )
 }
 
 const Extracurricular = () => {
@@ -89,8 +173,8 @@ const Extracurricular = () => {
       roles: [
         {
           title: 'President',
-          period: 'Current',
-          description: "Oversee the chapter's operations, lead initiatives, and represent the organization at campus and community events.",
+          period: 'Previous',
+          description: "Oversaw the chapter's operations, led initiatives, and represented the organization at campus and community events.",
           icon: '👑'
         },
         {
@@ -130,9 +214,15 @@ const Extracurricular = () => {
       emoji: '⚙️',
       roles: [
         {
-          title: 'Parliamentarian',
+          title: 'President',
           period: 'Current',
-          description: 'Ensure meetings follow proper parliamentary procedure and support chapter activities.',
+          description: "Lead the chapter's programming, connect members with engineering opportunities, and keep the community growing.",
+          icon: '👑'
+        },
+        {
+          title: 'Parliamentarian',
+          period: 'Previous',
+          description: 'Kept meetings running on proper parliamentary procedure and supported chapter activities.',
           icon: '⚖️'
         }
       ]
@@ -204,32 +294,7 @@ const Extracurricular = () => {
             </p>
             <div className="organizations-container">
               {organizations.map((org, orgIndex) => (
-                <article key={org.name} className="club-card" style={{ '--o': orgIndex }}>
-                  <span className="club-tape" aria-hidden="true" />
-                  <header className="club-head">
-                    <span className="club-sticker" aria-hidden="true">{org.emoji}</span>
-                    <h3 className="club-name">{org.name}</h3>
-                  </header>
-                  <ul className="club-roles">
-                    {org.roles.map((role) => (
-                      <li key={role.title} className={`club-role ${role.period === 'Current' ? 'is-now' : ''}`}>
-                        <div className="club-role-head">
-                          <span className="club-role-icon" aria-hidden="true">{role.icon}</span>
-                          <h4 className="club-role-title">{role.title}</h4>
-                          <span className={`club-badge ${role.period === 'Current' ? 'now' : role.period === 'Previous' ? 'past' : 'year'}`}>
-                            {role.period === 'Current' ? 'now ✨' : role.period === 'Previous' ? 'past era' : role.period}
-                          </span>
-                        </div>
-                        <p className="club-role-desc">{role.description}</p>
-                        {role.link && (
-                          <a href={role.link} target="_blank" rel="noopener noreferrer" className="club-link">
-                            ▶ {role.linkLabel || 'Watch Presentation'}
-                          </a>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
+                <ClubCard key={org.name} org={org} index={orgIndex} />
               ))}
             </div>
           </>
