@@ -29,17 +29,29 @@ const Experience = () => {
 
   const experiences = [
     {
-      title: 'AI Studio Fellow',
-      company: 'Break Through Tech × Flow',
-      period: 'September 2026 – December 2026',
+      title: 'AI Studio Fellow, Machine Learning',
+      company: 'Break Through Tech AI Studio × Flow',
+      period: 'September 2026 – Present',
       location: 'Remote',
       emoji: '🧠',
       description: [
-        'Built a responsible-AI prototype with Flow that helps newcomers to Miami compare neighborhoods, combining a grounded recommender, an MCP server and an LLM agent',
-        'Built the evaluation harness (Precision@3/5, cosine similarity, budget-filter pass rate) and the Census ACS data pulls',
-        'Created an NLP theme extractor that powers the crowd_themes MCP tool'
+        'Developing a responsible-AI neighborhood recommender for Miami newcomers with a Flow challenge advisor, pairing scikit-learn similarity and NLP with a Gemini agent served through a custom MCP server',
+        'Built the Layer 1 evaluation harness and a Census ACS data pipeline (2020–2024 5-year estimates), flagging top-coded and suppressed values so recommendations stay grounded',
+        'Engineered review-theme extraction with a coverage metric and negation-aware stance detection across 8 merged PRs'
       ],
       highlight: 'Break Through Tech AI Studio'
+    },
+    {
+      title: 'Software Engineering Intern',
+      emoji: '🔍',
+      company: 'Salesforce · Automation Debug Experience Team',
+      period: 'May 2026 – August 2026',
+      location: 'San Francisco, CA',
+      description: [
+        'Resolved a 5-year-old customer pain point with 1,100+ Salesforce IdeaExchange votes by shipping a search-by-ID feature that enabled Flow debugging for Salesforce objects without standard names (e.g., CampaignMember)',
+        'Designed, built, and tested the feature end-to-end, extending the search-by-name tool so every record stays debuggable'
+      ],
+      highlight: '1,100+ vote IdeaExchange fix'
     },
     {
       title: 'Python Instructor',
@@ -54,9 +66,19 @@ const Experience = () => {
       ]
     },
     {
-      title: 'Intern',
+      title: 'Sales Intern, Campus Merchandise Store',
+      emoji: '🛍️',
+      company: 'Huston-Tillotson University',
+      period: 'August 2025 – Present',
+      location: 'Austin, TX',
+      description: [
+        'Process point-of-sale transactions and manage inventory during high-traffic events such as homecoming'
+      ]
+    },
+    {
+      title: 'Tech Intern',
       emoji: '💼',
-      company: 'Salesforce',
+      company: 'Salesforce × CodePath',
       period: 'June 2025 – August 2025',
       location: 'San Francisco, CA',
       description: [
@@ -70,7 +92,7 @@ const Experience = () => {
       title: 'Student Academic Success & Peer Learning Coach',
       emoji: '📚',
       company: 'Huston-Tillotson University',
-      period: 'January 2024 – August 2025',
+      period: 'January 2024 – October 2026',
       location: 'Austin, TX',
       description: [
         'Mentor 5 students, improving academic success through proactive outreach, communication, and tailored support',
