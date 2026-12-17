@@ -44,6 +44,20 @@ const Experience = () => {
       highlight: 'Break Through Tech AI Studio'
     },
     {
+      title: 'Python Instructor',
+      emoji: '🐍',
+      company: 'Huston-Tillotson University',
+      logo: 'htu',
+      period: 'Mar – Apr 2026 · Oct – Nov 2026',
+      location: 'Austin, TX',
+      description: [
+        'Taught foundational Python programming across two cohorts (spring and fall 2026), starting with a group of 10 students, covering core concepts from variables and input/output to advanced data structures',
+        'Delivered comprehensive curriculum including conditionals, logic operators, string methods, data structures (lists, sets, tuples, dictionaries), loops, and functions',
+        'Guided students through hands-on learning and practical application, enabling them to successfully implement all concepts in their capstone projects of choice'
+      ],
+      highlight: 'taught 2 cohorts'
+    },
+    {
       title: 'Software Engineering Intern',
       emoji: '🔍',
       company: 'Salesforce · Automation Debug Experience Team',
@@ -55,19 +69,6 @@ const Experience = () => {
         'Designed, built, and tested the feature end-to-end, extending the search-by-name tool so every record stays debuggable'
       ],
       highlight: '1,100+ vote IdeaExchange fix'
-    },
-    {
-      title: 'Python Instructor',
-      emoji: '🐍',
-      company: 'Huston-Tillotson University',
-      logo: 'htu',
-      period: 'October 2025 – November 2025',
-      location: 'Austin, TX',
-      description: [
-        'Taught foundational Python programming to a group of 10 students, covering core concepts from variables and input/output to advanced data structures',
-        'Delivered comprehensive curriculum including conditionals, logic operators, string methods, data structures (lists, sets, tuples, dictionaries), loops, and functions',
-        'Guided students through hands-on learning and practical application, enabling them to successfully implement all concepts in their capstone projects of choice'
-      ]
     },
     {
       title: 'Sales Intern, Campus Merchandise Store',
