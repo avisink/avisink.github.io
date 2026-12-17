@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Logo, SKILL_LOGOS } from '../../data/logos'
 import './Skills.css'
 
 // Skills live in little jars, like candy
@@ -100,6 +101,7 @@ const Skills = () => {
                   <ul className="jar-candies">
                     {jar.skills.map((skill, i) => (
                       <li key={skill} className="candy" style={{ '--i': i }}>
+                        <Logo name={SKILL_LOGOS[skill]} className="candy-logo" size={14} />
                         {skill}
                       </li>
                     ))}

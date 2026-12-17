@@ -86,7 +86,7 @@
 }
 
 .contact-headline {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Twemoji', 'Playfair Display', serif;
   font-size: clamp(1.7rem, 4vw, 2.5rem);
   line-height: 1.2;
   color: var(--text-primary);
@@ -278,4 +278,13 @@
 
 .contact-nowrap {
   white-space: nowrap;
+}
+
+.contact-credit {
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.contact-credit a {
+  color: inherit;
 }

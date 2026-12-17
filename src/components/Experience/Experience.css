@@ -7,7 +7,7 @@
 }
 
 .quest-intro {
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-size: 1.6rem;
   color: var(--text-secondary);
   margin: -1rem 0 2rem;
@@ -73,6 +73,17 @@
 @keyframes pin-pulse {
   0%, 100% { box-shadow: 0 0 0 5px var(--bg-secondary), 0 0 0 7px rgba(158, 89, 222, 0.5); }
   50% { box-shadow: 0 0 0 5px var(--bg-secondary), 0 0 0 14px rgba(158, 89, 222, 0); }
+}
+
+.quest-pin.has-logo,
+.quest-stop:first-child .quest-pin.has-logo {
+  background: #fff;
+}
+
+.quest-logo {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
 }
 
 .quest-stop:hover .quest-pin {
@@ -146,14 +157,14 @@
 }
 
 .quest-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Twemoji', 'Playfair Display', serif;
   font-size: 1.45rem;
   line-height: 1.2;
   color: var(--text-primary);
 }
 
 .quest-company {
-  font-family: 'Caveat', cursive;
+  font-family: 'Twemoji', 'Caveat', cursive;
   font-size: 1.35rem;
   color: var(--primary-color);
   margin: 0.1rem 0 0.8rem;

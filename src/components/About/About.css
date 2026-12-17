@@ -67,7 +67,7 @@
   font-size: 1.5rem;
   font-weight: 400;
   color: var(--text-secondary);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Twemoji', 'Inter', sans-serif;
   animation: fadeIn 0.6s ease-out;
   display: inline-block;
 }
@@ -82,7 +82,7 @@
 }
 
 .name {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Twemoji', 'Playfair Display', serif;
   font-size: 3.5rem;
   font-weight: 700;
   background: var(--gradient-primary);

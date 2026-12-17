@@ -81,11 +81,18 @@ const GradCountdown = () => {
             <b>AUS</b>
             <small>senior year</small>
           </div>
-          <div className="bp-path" aria-hidden="true">
-            <span className="bp-track" />
-            <span className="bp-plane" style={{ left: `${t.progress * 100}%` }}>
-              ✈️
+          <div className="bp-path">
+            <span
+              className="bp-bar"
+              role="progressbar"
+              aria-label="senior year progress"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(t.progress * 100)}
+            >
+              <span className="bp-fill" style={{ width: `${t.progress * 100}%` }} />
             </span>
+            <span className="bp-pct">{Math.round(t.progress * 100)}% of senior year</span>
           </div>
           <div className="bp-city bp-dest">
             <b>GRAD</b>
