@@ -48,14 +48,14 @@ const Experience = () => {
       emoji: '🐍',
       company: 'Huston-Tillotson University',
       logo: 'htu',
-      period: 'Oct – Nov 2025 · Oct – Nov 2026',
+      period: 'Mar – Apr 2026 · Oct – Nov 2026',
       location: 'Austin, TX',
       description: [
-        'Taught foundational Python programming across two fall cohorts (2025 and 2026), starting with a group of 10 students, covering core concepts from variables and input/output to advanced data structures',
+        'Taught foundational Python programming across two cohorts (spring and fall 2026), starting with a group of 10 students, covering core concepts from variables and input/output to advanced data structures',
         'Delivered comprehensive curriculum including conditionals, logic operators, string methods, data structures (lists, sets, tuples, dictionaries), loops, and functions',
         'Guided students through hands-on learning and practical application, enabling them to successfully implement all concepts in their capstone projects of choice'
       ],
-      highlight: 'taught 2 fall cohorts'
+      highlight: 'taught 2 cohorts'
     },
     {
       title: 'Software Engineering Intern',
