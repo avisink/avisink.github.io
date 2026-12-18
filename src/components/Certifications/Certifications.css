@@ -190,6 +190,30 @@
   font-weight: 500;
 }
 
+.cert-chip-scan {
+  position: relative;
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding-right: 4.5rem;
+}
+
+.cert-chip-view {
+  position: absolute;
+  right: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Twemoji', 'Caveat', cursive;
+  font-size: 0.95rem;
+  color: var(--primary-color);
+}
+
+.cert-chip-scan:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
 .cert-chip-meta {
   font-size: 0.75rem;
   color: var(--text-secondary);
