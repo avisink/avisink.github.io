@@ -282,8 +282,8 @@ input::placeholder,textarea::placeholder{color:rgba(255,220,235,.5)}
 
 <script>
 {
-/* ---------- Config: fill these to turn on the public memory wall (Supabase) ---------- */
-const WALL = { url: "https://yymvszgjmyxzdcrqweiq.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5bXZzemdqbXl4emRjcnF3ZWlxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MTI2NzUsImV4cCI6MjExMzE4ODY3NX0.sLmGFfMlsT3xSrqjRV2_UayeIMSEqT65UeNlNwiOuWk" };
+/* ---------- Memory wall: talks to a Supabase Edge Function, so no key lives in this page ---------- */
+const WALL_API = "https://yymvszgjmyxzdcrqweiq.supabase.co/functions/v1/wall";
 
 /* ---------- Content ---------- */
 const ROLLS = [
@@ -455,8 +455,7 @@ document.getElementById("copyText").addEventListener("click",async e=>{
 /* ---------- Memory wall ---------- */
 const sel=document.getElementById("wMonth");sel.innerHTML=MN.map((n,j)=>`<option value="${j+1}">${n}</option>`).join("");sel.value=String(new Date().getMonth()+1);
 const pins=document.getElementById("pins"),st=document.getElementById("wStatus"),wf=document.getElementById("wallForm");
-const on=!!(WALL.url&&WALL.key);
-const H={apikey:WALL.key,Authorization:"Bearer "+WALL.key,"Content-Type":"application/json"};
+const on=!!WALL_API;
 function renderPins(rows){
  if(!rows.length){pins.innerHTML="";st.textContent="No frames yet. Be the first to pin one.";return}
  st.textContent="";pins.innerHTML="";
@@ -468,7 +467,7 @@ function renderPins(rows){
 }
 let loaded=false;
 async function load(){
- try{const res=await fetch(`${WALL.url}/rest/v1/frames?select=name,month,note,created_at&order=created_at.desc&limit=60`,{headers:H});
+ try{const res=await fetch(WALL_API);
   if(!res.ok)throw 0;renderPins(await res.json());return true}catch(e){if(!loaded)document.getElementById("wall").hidden=true;else st.textContent="The wall didn't refresh. Reload the page to see new frames.";return false}
 }
 if(on){load().then(ok=>{loaded=ok})}else{
@@ -479,7 +478,7 @@ wf.addEventListener("submit",async e=>{
  const body={name:wf.wName.value.trim().slice(0,30),month:+sel.value,note:wf.wNote.value.trim().slice(0,140)};
  if(!body.name||!body.note)return;
  const b=document.getElementById("wSend");b.disabled=true;st.textContent="Pinning…";
- try{const res=await fetch(`${WALL.url}/rest/v1/frames`,{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify(body)});
+ try{const res=await fetch(WALL_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
   if(!res.ok)throw 0;wf.wNote.value="";await load();st.textContent="Pinned. Thanks for being part of my 2026."}
  catch(err){st.textContent="That didn't pin. Check your connection and try again."}
  b.disabled=false;
