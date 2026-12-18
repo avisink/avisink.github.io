@@ -283,7 +283,7 @@ input::placeholder,textarea::placeholder{color:rgba(255,220,235,.5)}
 <script>
 {
 /* ---------- Config: fill these to turn on the public memory wall (Supabase) ---------- */
-const WALL = { url: "", key: "" };
+const WALL = { url: "https://yymvszgjmyxzdcrqweiq.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5bXZzemdqbXl4emRjcnF3ZWlxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MTI2NzUsImV4cCI6MjExMzE4ODY3NX0.sLmGFfMlsT3xSrqjRV2_UayeIMSEqT65UeNlNwiOuWk" };
 
 /* ---------- Content ---------- */
 const ROLLS = [
@@ -466,11 +466,12 @@ function renderPins(rows){
   const s=document.createElement("span");s.className="stamp";s.textContent=`'26 ${r.month||""}`;sq.appendChild(s);
   const p=document.createElement("p");p.textContent="from "+r.name;d.append(tp,sq,p);pins.appendChild(d)});
 }
+let loaded=false;
 async function load(){
  try{const res=await fetch(`${WALL.url}/rest/v1/frames?select=name,month,note,created_at&order=created_at.desc&limit=60`,{headers:H});
-  if(!res.ok)throw 0;renderPins(await res.json())}catch(e){st.textContent="The wall didn't load. Refresh to try again."}
+  if(!res.ok)throw 0;renderPins(await res.json());return true}catch(e){if(!loaded)document.getElementById("wall").hidden=true;else st.textContent="The wall didn't refresh. Reload the page to see new frames.";return false}
 }
-if(on){load()}else{
+if(on){load().then(ok=>{loaded=ok})}else{
  document.getElementById("wall").hidden=true;
 }
 wf.addEventListener("submit",async e=>{
