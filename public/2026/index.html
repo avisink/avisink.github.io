@@ -102,8 +102,8 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;
 .print:nth-child(3n+2){margin-top:28px}
 .print .tape{z-index:3}
 .photo{aspect-ratio:4/3;position:relative;overflow:hidden;background:#fff}
-.photo img,.photo .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:sepia(1) brightness(1.8) contrast(.6);transition:opacity 3s ease .2s,filter 4s ease .2s}
-.print.shown .photo img,.print.shown .photo .ph{opacity:1;filter:none}
+.photo img,.photo video,.photo .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:sepia(1) brightness(1.8) contrast(.6);transition:opacity 3s ease .2s,filter 4s ease .2s}
+.print.shown .photo img,.print.shown .photo video,.print.shown .photo .ph{opacity:1;filter:none}
 .photo .ph{background:var(--grainbg),var(--g);display:grid;place-items:center;text-align:center;color:rgba(255,255,255,.92);font-size:34px;line-height:1}
 .photo .ph small{display:block;font-size:21px;opacity:.75;margin-top:4px}
 .photo .stamp{position:absolute;right:10px;bottom:6px;font-size:18px;opacity:0;transition:opacity .6s 2.6s}
@@ -115,7 +115,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;
 .back .meta{font:14px "Special Elite",monospace;color:#6b5d57;display:flex;justify-content:space-between;gap:10px;margin-top:16px}
 .flip{font:14px "Nanum Pen Script",cursive;font-size:21px;color:#a0705f;margin:8px 2px 0;display:block}
 @media(max-width:760px){.roll .head{grid-template-columns:minmax(0,1fr)}.print:nth-child(3n+2){margin-top:0}}
-@media (prefers-reduced-motion:reduce){.print .card{transform:none!important}.print .back{transform:none;opacity:0}.print[aria-pressed=true] .back{opacity:1;z-index:2}.photo img,.photo .ph,.photo .stamp{opacity:1;filter:none}}
+@media (prefers-reduced-motion:reduce){.print .card{transform:none!important}.print .back{transform:none;opacity:0}.print[aria-pressed=true] .back{opacity:1;z-index:2}.photo img,.photo video,.photo .ph,.photo .stamp{opacity:1;filter:none}}
 </style>
 <main id="rolls"></main>
 
@@ -288,27 +288,27 @@ const WALL = { url: "", key: "" };
 /* ---------- Content ---------- */
 const ROLLS = [
  {id:"spring",name:"Roll one: <em>spring</em>",scribble:"most of this happened in one week of March",sub:"January to April. The busiest stretch of the year.",bg:"#3a0d12",hi:"#ff6f91",hi2:"#ffb48a",tape:["#ffd23f","#ffe680"],frames:[
-  {s:"'25 3",t:"Flashback: RAMCore",l:"Joy and I built a campus app with a shuttle tracker, tutoring scheduler and an AI advisor. It took 1st at HT's first AICon and set up everything below.",b:"Fixing fragmentation is my whole thing. This is where I found that out.",tag:"last frame on the old roll",h:350},
-  {s:"'26 2",t:"Started teaching Beginner Python at HT",l:"I built a site so my students could revisit concepts outside class. 12 of them forked it.",b:"First time being the one at the front of the room. Turns out I love it.",tag:"teaching",h:20},
-  {s:"'26 3",t:"Texas Differential Equations Conference",l:"An undergrad at UTSA in a room built for faculty and PhDs, while taking DFE for the first time.",b:"Someone used PDEs to animate dinosaurs. I was not ready.",tag:"research",h:40},
-  {s:"'26 3",t:"HBCU AICon, year two",l:"Spoke on two panels, then pitched Engage with Joy and placed 3rd. Back to back after last year's 1st.",b:"RAMS, are we ready to engage?",tag:"pitch",h:200},
-  {s:"'26 3",t:"HBCU Battle of the Brains",l:"Same week as AICon, so we ran between both. Built ArcanAI with my team and left with the Dell Success Scholarship.",b:"Every single one of us won something at AICon that week too.",tag:"competition",h:280},
-  {s:"'26 3",t:"NSBE National Convention",l:"Sponsored by the HT Math department. The best session was Micron's, because they let students do the talking.",b:"Nothing replaces being in one room with all of us.",tag:"NSBE",h:10},
-  {s:"'26 4",t:"Finished the EVHybridNoire Fellowship",l:"Our paper, HT E-Hub, lays out EV charging and better bikeshare for campus, built on a survey of 83 people.",b:"Clean energy, but make it equitable.",tag:"fellowship",h:120},
-  {s:"'26 4",t:"Became a Break Through Tech AI Fellow",l:"ML labs all summer, then a real AI Studio project in the fall.",b:"The start of my ML era.",tag:"fellowship",h:300}
+  {s:"'25 4",img:"img/ramcore.jpg",alt:"Ayo and Joy holding a giant $5,000 check at HBCU AICon 2025",t:"Flashback: RAMCore",l:"Joy and I built a campus app with a shuttle tracker, tutoring scheduler and an AI advisor. It took 1st at HT's first AICon and set up everything below.",b:"Fixing fragmentation is my whole thing. This is where I found that out.",tag:"last frame on the old roll",h:350},
+  {s:"'26 2",img:"img/python.jpg",alt:"Ayo with her Python students holding their certificates of completion",t:"Started teaching Beginner Python at HT",l:"I built a site so my students could revisit concepts outside class. 12 of them forked it.",b:"First time being the one at the front of the room. Turns out I love it.",tag:"teaching",h:20},
+  {s:"'26 3",img:"img/txde.jpg",alt:"A room of researchers and students listening to a talk at the Texas Differential Equations Conference",t:"Texas Differential Equations Conference",l:"An undergrad at UTSA in a room built for faculty and PhDs, while taking DFE for the first time.",b:"Someone used PDEs to animate dinosaurs. I was not ready.",tag:"research",h:40},
+  {s:"'26 3",img:"img/aicon.jpg",alt:"Ayo speaking into a microphone while pitching Engage at HBCU AICon",pos:"62% 30%",t:"HBCU AICon, year two",l:"Spoke on two panels, then pitched Engage with Joy and placed 3rd. Back to back after last year's 1st.",b:"RAMS, are we ready to engage?",tag:"pitch",h:200},
+  {s:"'26 3",img:"img/dell.jpg",alt:"Dell Success Scholarship recipients on stage at HBCU Battle of the Brains",pos:"50% 80%",t:"HBCU Battle of the Brains",l:"Same week as AICon, so we ran between both. Built ArcanAI with my team and left with the Dell Success Scholarship.",b:"Every single one of us won something at AICon that week too.",tag:"competition",h:280},
+  {s:"'26 3",img:"img/nsbe.jpg",alt:"A selfie of Ayo with HT students at the NSBE convention in Baltimore",t:"NSBE National Convention",l:"Baltimore, sponsored by the HT Math department. The best session was Micron's, because they let students do the talking.",b:"Nothing replaces being in one room with all of us.",tag:"NSBE",h:10},
+  {s:"'26 4",img:"img/evhybrid.jpg",alt:"Ayo with her two fellow EVHybridNoire fellows",t:"Finished the EVHybridNoire Fellowship",l:"Our paper, HT E-Hub, lays out EV charging and better bikeshare for campus, built on a survey of 83 people.",b:"Clean energy, but make it equitable.",tag:"fellowship",h:120},
+  {s:"'26 4",img:"img/btt.jpg",alt:"Ayo presenting the opening slide of her Break Through Tech AI Studio project over video call",fit:"contain",bgc:"#000",t:"Became a Break Through Tech AI Fellow",l:"ML labs all summer, then a real AI Studio project in the fall.",b:"The start of my ML era.",tag:"fellowship",h:300}
  ]},
  {id:"summer",name:"Roll two: <em>summer</em>",scribble:"the quiet era on GitHub",sub:"May to August, on the light table.",bg:"#073b45",hi:"#7fe3e0",hi2:"#ffd23f",tape:["#ff6f91","#ffa3bd"],frames:[
-  {s:"'26 5",t:"Back at Salesforce",l:"My second internship there, this time as a software engineer on the Flow Automation Debug team.",b:"Same company, bigger scope.",tag:"internship",h:205},
-  {s:"'26 8",t:"Shipped Static ID Lookup",l:"Closed an IdeaExchange request open since 2021 with 1,133 votes. Admins can finally debug flows that need a CampaignMember record.",b:"Five years of people asking. Done.",tag:"shipped",h:215},
-  {s:"'26 7",t:"AI Odyssey win, top 5 at the intern hackathon",l:"Two competitions squeezed in between sprints.",b:"Couldn't stay away from a competition even on the job.",tag:"competition",h:30}
+  {s:"'26 5",img:"img/sfintern.jpg",alt:"Ayo and fellow interns in the Salesforce photo booth",pos:"60% 40%",t:"Back at Salesforce",l:"My second internship there, this time as a software engineer on the Flow Automation Debug team.",b:"Same company, bigger scope.",tag:"internship",h:205},
+  {s:"'26 8",img:"img/ideaexchange.jpg",alt:"The IdeaExchange page for enabling CampaignMember in flow debugging, marked Delivered with 1,133 votes",fit:"contain",bgc:"#fff",t:"Shipped Static ID Lookup",l:"Closed an IdeaExchange request open since 2021 with 1,133 votes. It now says Delivered. Admins can finally debug flows that need a CampaignMember record.",b:"Five years of people asking. Done.",tag:"shipped",h:215},
+  {s:"'26 7",img:"img/aiodyssey.jpg",alt:"Team Playforce's AI Odyssey poster marked Winner number 1, Summer 2026",t:"AI Odyssey win, top 5 at the intern hackathon",l:"My team, Playforce, took 1st at AI Odyssey with an onboarding playground where new engineers practice AI trust decisions. Then top 5 at the intern hackathon.",b:"Make your first mistake where it doesn't count.",tag:"competition",h:30}
  ]},
  {id:"fall",name:"Roll three: <em>fall</em>",scribble:"senior year, full speed",sub:"September to December, in the fixer.",bg:"#2a1f0c",hi:"#ff9f1c",hi2:"#ffd9a0",tape:["#7fe3e0","#b9f3f1"],frames:[
-  {s:"'26 9",t:"Said yes to Salesforce, full time",l:"Senior year started with a job lined up.",b:"Officially part of Salesforce as of December 9.",tag:"offer",h:200},
+  {s:"'26 9",vid:"img/offer.mp4",img:"img/offer.jpg",alt:"Animated card that says I've accepted my offer at Salesforce",fit:"contain",bgc:"#1bb8ff",t:"Said yes to Salesforce, full time",l:"Senior year started with a job lined up.",b:"Officially part of Salesforce as of December 9.",tag:"offer",h:200},
   {s:"'26 10",t:"LPL × AWS hackathon",l:"Five of us built Transition Copilot end to end in 24 hours. I owned the business case.",b:"Rules decide, AI explains, humans approve.",tag:"hackathon",h:25},
-  {s:"'26 10",t:"SBT case competition finals",l:"Pitched NaYo, a check-in device for older adults living alone, no smartphone needed. I also played a 76-year-old grandma in our skit.",b:"For the next 49 seconds, I am 76 years old.",tag:"pitch",h:330},
+  {s:"'26 10",img:"img/nayo.jpg",alt:"A NaYo pitch slide: other options ask her to adapt, NaYo adapts to her",fit:"contain",bgc:"#ebece6",t:"SBT case competition finals",l:"Pitched NaYo, a check-in device for older adults living alone, no smartphone needed. I also played a 76-year-old grandma in our skit.",b:"For the next 49 seconds, I am 76 years old.",tag:"pitch",h:330},
   {s:"'26 10",t:"Passed the Collegiate 100 torch",l:"Stepped down as president and stayed on to support. Still leading NSBE, newly rechartered, plus Women in Tech and Math & Data Science.",b:"Leading also means knowing when to hand it off.",tag:"leadership",h:0},
-  {s:"'26 11",t:"Python Demo Day",l:"My students demoed apps they built from scratch, then took questions from their classmates.",b:"Watching them explain their own code made the whole semester worth it.",tag:"teaching",h:45},
-  {s:"'26 12",t:"AI Studio finals",l:"I ran the live demo of our Miami neighborhood recommender. It refused all 29 fair-housing violation prompts.",b:"When an AI answers confidently about housing, is it backed by data? Ours is.",tag:"demo",h:180},
+  {s:"'26 11",img:"img/python.jpg",alt:"Ayo's Python students holding their certificates of completion",t:"Python Demo Day",l:"My students demoed apps they built from scratch, took questions from their classmates, and left with certificates.",b:"Watching them explain their own code made the whole semester worth it.",tag:"teaching",h:45},
+  {s:"'26 12",img:"img/btt.jpg",alt:"Ayo presenting the opening hook of the AI Studio final presentation",fit:"contain",bgc:"#000",t:"AI Studio finals",l:"I ran the live demo of our Miami neighborhood recommender. It refused all 29 fair-housing violation prompts.",b:"When an AI answers confidently about housing, is it backed by data? Ours is.",tag:"demo",h:180},
   {s:"'26 12",t:"Grades are in: still a 4.0",l:"And I finished NVIDIA's Deep Learning 101 the same week.",b:"Still up.",tag:"school",h:35}
  ]}
 ];
@@ -331,7 +331,7 @@ root.style.setProperty("--grainbg","url(\"data:image/svg+xml,%3Csvg xmlns='http:
 const phBg=h=>`--g:radial-gradient(90% 90% at 30% 20%,hsl(${h} 85% 62%),hsl(${(h+40)%360} 65% 30%) 70%,hsl(${(h+60)%360} 50% 14%))`;
 
 /* hero stack */
-document.getElementById("heroStack").innerHTML=[[20,"'26 3","march, i think"],[200,"'26 8","summer of shipping"],[330,"'26 12","still up"]].map(([h,s,c],i)=>`<div class="snap"><span class="tape" style="--t1:${["#ffd23f","#7fe3e0","#ff6f91"][i]};--t2:${["#ffe680","#b9f3f1","#ffa3bd"][i]}"></span><div class="photo" style="aspect-ratio:4/5"><div class="ph" style="${phBg(h)};opacity:1;filter:none"></div><span class="stamp" style="opacity:1">${s}</span></div><span class="hand">${c}</span></div>`).join("");
+document.getElementById("heroStack").innerHTML=[["nsbe","'26 3","march, i think"],["sfintern","'26 8","summer of shipping"],["aicon","'26 3","on the mic"]].map(([h,s,c],i)=>`<div class="snap"><span class="tape" style="--t1:${["#ffd23f","#7fe3e0","#ff6f91"][i]};--t2:${["#ffe680","#b9f3f1","#ffa3bd"][i]}"></span><div class="photo" style="aspect-ratio:4/5"><img src="img/${h}.jpg" alt="" style="opacity:1;filter:none;object-position:${["50% 50%","62% 40%","62% 30%"][i]}"><span class="stamp" style="opacity:1">${s}</span></div><span class="hand">${c}</span></div>`).join("");
 
 /* film ribbons + rolls */
 const ribbon=(txt,rev)=>`<div class="ribbon${rev?" rev":""}" aria-hidden="true"><div class="track">${Array(2).fill(Array(8).fill(txt).join("<span>◂ ▸</span>")).map(x=>`<span>${x}</span>`).join("")}</div></div>`;
@@ -344,7 +344,7 @@ document.getElementById("rolls").innerHTML=ROLLS.map((r,ri)=>ribbon(`AYO 2026  R
    <span class="tape" style="--t1:${r.tape[0]};--t2:${r.tape[1]};rotate:${(k*37%11)-5}deg"></span>
    <div class="card">
     <div class="face front">
-     <div class="photo">${f.img?`<img src="${f.img}" alt="${esc(f.alt||f.t)}">`:`<div class="ph hand" style="${phBg(f.h)}"><div>${esc(f.tag)}<small>photo coming soon</small></div></div>`}<span class="stamp">${f.s}</span></div>
+     <div class="photo">${f.vid?`<video src="${f.vid}" poster="${f.img}" autoplay muted loop playsinline aria-label="${esc(f.alt)}" style="object-fit:${f.fit||"cover"};background:${f.bgc||"#fff"}"></video>`:f.img?`<img src="${f.img}" alt="${esc(f.alt||f.t)}" loading="lazy" style="object-fit:${f.fit||"cover"};object-position:${f.pos||"50% 50%"};background:${f.bgc||"#fff"}">`:`<div class="ph hand" style="${phBg(f.h)}"><div>${esc(f.tag)}<small>photo coming soon</small></div></div>`}<span class="stamp">${f.s}</span></div>
      <h3><span class="dymo">${esc(f.t)}</span></h3><p class="line">${esc(f.l)}</p><span class="flip">tap to flip ↻</span>
     </div>
     <div class="face back" aria-hidden="true">
