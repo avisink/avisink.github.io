@@ -471,8 +471,7 @@ async function load(){
   if(!res.ok)throw 0;renderPins(await res.json())}catch(e){st.textContent="The wall didn't load. Refresh to try again."}
 }
 if(on){load()}else{
- [...wf.elements].forEach(el=>el.disabled=true);
- st.textContent="Pinning opens on the live site. You can still develop your own roll above.";
+ document.getElementById("wall").hidden=true;
 }
 wf.addEventListener("submit",async e=>{
  e.preventDefault();if(!on)return;
