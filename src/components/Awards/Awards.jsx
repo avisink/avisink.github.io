@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import CertPeek from '../CertPeek/CertPeek'
 import './Awards.css'
+import { Logo } from '../../data/logos'
 
 const scan = (name, label) => ({
   src: `/certificates/${name}.webp`,
@@ -50,6 +51,7 @@ const Awards = () => {
       year: ['2026'],
       level: 'Competition',
       icon: '🏆',
+      logo: 'htu',
       sortYear: 2026,
       scans: [scan('bsa-pitch-1st-place')]
     },
@@ -121,7 +123,13 @@ const Awards = () => {
                     <span className="rosette-tail rosette-tail-l" />
                     <span className="rosette-tail rosette-tail-r" />
                     <span className="rosette-disc">
-                      <span className="rosette-emoji">{award.icon}</span>
+                      {award.logo ? (
+                        <span className="rosette-logo-wrap">
+                          <Logo name={award.logo} className="rosette-logo" />
+                        </span>
+                      ) : (
+                        <span className="rosette-emoji">{award.icon}</span>
+                      )}
                     </span>
                   </div>
                   <h3 className="award-title">{award.title}</h3>

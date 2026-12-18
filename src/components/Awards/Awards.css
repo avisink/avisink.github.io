@@ -94,6 +94,23 @@
   font-size: 1.55rem;
 }
 
+.rosette-logo-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.rosette-logo {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+}
+
 .award-card:hover .rosette-disc {
   transform: rotate(25deg) scale(1.08);
 }
@@ -182,3 +199,6 @@
 @media (prefers-reduced-motion: reduce) {
   .award-card:hover { animation: none; }
 }
+
+.rosette-logo-wrap { transition: transform 0.3s ease; }
+.award-card:hover .rosette-logo-wrap { transform: rotate(-25deg); }

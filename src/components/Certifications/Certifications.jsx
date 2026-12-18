@@ -26,8 +26,14 @@ const featured = [
     title: 'Machine Learning Foundations',
     issuer: 'Cornell University',
     date: 'Jul 2026',
-    detail: 'Machine Learning',
-    icon: <FaUniversity />
+    detail: 'eCornell × Break Through Tech',
+    icon: <FaUniversity />,
+    scans: [
+      {
+        src: `${CERT_DIR}/ecornell-ml-foundations.webp`,
+        thumb: `${CERT_DIR}/ecornell-ml-foundations-thumb.webp`
+      }
+    ]
   },
   {
     title: 'Futureforce Tech Launchpad',

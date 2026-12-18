@@ -141,6 +141,7 @@ const Extracurricular = () => {
   const organizations = [
     {
       name: 'SBT SPEAK Series',
+      logo: 'htu',
       emoji: '🎙️',
       roles: [
         {

@@ -113,6 +113,7 @@ const Experience = () => {
       title: 'Computer Vision Developer',
       emoji: '🤖',
       company: 'Primeberry Team (ASABE Competition)',
+      logo: 'asabe',
       period: 'January 2024 – June 2024',
       location: 'Anaheim, CA',
       description: [
