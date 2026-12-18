@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa'
 import './Projects.css'
+import { Logo } from '../../data/logos'
 
 const Projects = () => {
   const sectionRef = useRef(null)
@@ -149,6 +150,7 @@ const Projects = () => {
     {
       title: 'Object Detection for Robotics (ASABE)',
       emoji: '🤖',
+      logo: 'asabe',
       description: 'A high-accuracy object detection and classification algorithm built with OpenCV to boost our robot\'s performance at the ASABE robotics competition, with RTSP video streaming, CSV data logging and custom launch files.',
       tags: ['Python', 'OpenCV', 'Jetson Nano'],
       link: 'https://github.com/A-wakil/src/tree/main/jetson_ayo',
@@ -159,6 +161,7 @@ const Projects = () => {
     {
       title: 'Data Analysis Projects (DataCamp & NSDC)',
       emoji: '📊',
+      logo: 'nebdhub',
       description: 'Processing and analyzing large datasets (NYC transportation data) with Python and geospatial mapping to find trends, patterns and anomalies, plus dashboards summarizing key insights and support for data cleaning and quality checks.',
       tags: ['Python', 'Geospatial', 'Dashboards'],
       link: 'https://www.datacamp.com/datalab/w/f11c19b8-2486-47d6-84a9-d6f3c43d746b/edit',
@@ -275,7 +278,13 @@ const Projects = () => {
                 <div className="project-card-inner">
                   <div className="project-header">
                     <div className="project-icon-wrapper">
-                      <span className="project-emoji" aria-hidden="true">{project.emoji}</span>
+                      {project.logo ? (
+                        <span className="project-emoji has-logo" aria-hidden="true">
+                          <Logo name={project.logo} className="project-logo" />
+                        </span>
+                      ) : (
+                        <span className="project-emoji" aria-hidden="true">{project.emoji}</span>
+                      )}
                     </div>
                     <div className="project-links" onClick={(e) => e.stopPropagation()}>
                       <a
