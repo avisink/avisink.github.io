@@ -4,7 +4,7 @@ import { FaChevronLeft, FaChevronRight, FaTimes, FaExternalLinkAlt } from 'react
 import './CertPeek.css'
 
 // Full-size viewer for one or more certificate scans
-const CertLightbox = ({ title, scans, startIndex, onClose }) => {
+export const CertLightbox = ({ title, scans, startIndex, onClose }) => {
   const [index, setIndex] = useState(startIndex)
   const scan = scans[index]
   const many = scans.length > 1

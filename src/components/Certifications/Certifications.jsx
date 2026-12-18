@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { FaCertificate, FaMicrochip, FaRocket, FaUniversity, FaLinkedin, FaChevronDown } from 'react-icons/fa'
-import CertPeek from '../CertPeek/CertPeek'
+import CertPeek, { CertLightbox } from '../CertPeek/CertPeek'
 import './Certifications.css'
 
 const CERT_DIR = '/certificates'
@@ -50,21 +50,22 @@ const featured = [
   }
 ]
 
-// Everything else, grouped by issuer, newest group first
+// Everything else, grouped by issuer, newest group first.
+// Items: [title, issuer, date, scan?] where scan is a file name in /certificates (no extension)
 const collection = [
   {
     issuer: 'Recent',
     items: [
-      ['iSTEME Presenter', 'iSTEME Conference', 'Dec 2025'],
-      ['AfroTech 2025 Prompt Engineering', 'internXL', 'Nov 2025'],
-      ['Intro to Technical Interview Prep', 'CodePath', 'Aug 2024']
+      ['iSTEME Presenter', 'iSTEME Conference', 'Dec 2025', 'isteme-presenter'],
+      ['AfroTech 2025 Prompt Engineering', 'internXL', 'Nov 2025', 'internxl-prompt-engineering'],
+      ['Intro to Technical Interview Prep', 'CodePath', 'Aug 2024', 'codepath-interview-prep']
     ]
   },
   {
     issuer: 'Cisco',
     items: [
       ['CCSK v4.1 Foundation Training', 'Cisco Networking Academy', 'Aug 2023'],
-      ['Endpoint Security', null, 'Aug 2023'],
+      ['Endpoint Security', null, 'Aug 2023', 'cisco-endpoint-security'],
       ['Network Defense', null, 'Aug 2023'],
       ['Cyber Threat Management', null, 'Jul 2023'],
       ['Cybersecurity Essentials', null, 'Jun 2023'],
@@ -74,15 +75,15 @@ const collection = [
   {
     issuer: 'Apple',
     items: [
-      ['Apple Certified Teacher: Swift Playgrounds', null, 'Sep 2023'],
-      ['Apple Certified Teacher: Mac', null, 'Sep 2023']
+      ['Apple Certified Teacher: Swift Playgrounds', null, 'Sep 2023', 'apple-teacher-swift-playgrounds'],
+      ['Apple Certified Teacher: Mac', null, 'Sep 2023', 'apple-teacher']
     ]
   },
   {
     issuer: 'Python & data',
     items: [
       ['Python', 'CODELIBER', 'Jan 2023'],
-      ['Python for Data Science', 'Sololearn', 'Sep 2022'],
+      ['Python for Data Science', 'Sololearn', 'Sep 2022', 'sololearn-python-data-science'],
       ['Introduction to Data Science in Python', 'DataCamp', 'Jul 2022'],
       ['Intermediate Python', 'DataCamp', 'Jul 2022'],
       ['Introduction to Python', 'DataCamp', 'May 2022'],
@@ -96,6 +97,7 @@ const totalCount = featured.length + collection.reduce((n, g) => n + g.items.len
 const Certifications = () => {
   const sectionRef = useRef(null)
   const [showAll, setShowAll] = useState(false)
+  const [openChip, setOpenChip] = useState(null)
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -174,15 +176,32 @@ const Certifications = () => {
             <div key={group.issuer} className="cert-group">
               <h4 className="cert-group-title">{group.issuer}</h4>
               <ul className="cert-chips">
-                {group.items.map(([title, issuer, date]) => (
-                  <li key={title} className="cert-chip">
-                    <span className="cert-chip-title">{title}</span>
-                    <span className="cert-chip-meta">
-                      {issuer ? `${issuer} · ` : ''}
-                      {date}
-                    </span>
-                  </li>
-                ))}
+                {group.items.map(([title, issuer, date, scan]) => {
+                  const body = (
+                    <>
+                      <span className="cert-chip-title">{title}</span>
+                      <span className="cert-chip-meta">
+                        {issuer ? `${issuer} · ` : ''}
+                        {date}
+                      </span>
+                    </>
+                  )
+                  return scan ? (
+                    <li key={title}>
+                      <button
+                        type="button"
+                        className="cert-chip cert-chip-scan"
+                        onClick={() => setOpenChip({ title, scans: [{ src: `${CERT_DIR}/${scan}.webp` }] })}
+                        aria-label={`View ${title} certificate`}
+                      >
+                        {body}
+                        <span className="cert-chip-view" aria-hidden="true">📜 view</span>
+                      </button>
+                    </li>
+                  ) : (
+                    <li key={title} className="cert-chip">{body}</li>
+                  )
+                })}
               </ul>
             </div>
           ))}
@@ -195,6 +214,9 @@ const Certifications = () => {
             <FaLinkedin /> credentials on LinkedIn
           </a>
         </div>
+        {openChip && (
+          <CertLightbox title={openChip.title} scans={openChip.scans} startIndex={0} onClose={() => setOpenChip(null)} />
+        )}
       </div>
     </section>
   )
